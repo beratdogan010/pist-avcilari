@@ -1,0 +1,9 @@
+{
+  "name": "Pist Avcıları",
+  "short_name": "Pist Avcıları",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220"
+}
