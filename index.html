@@ -37,7 +37,7 @@ body.hayattaMod #nitroBar,body.hayattaMod #nitroEtiket,body.hayattaMod #nitroBtn
 #zOn{right:-3px;top:3px;width:4px;height:16px}#zArka{left:-3px;top:3px;width:4px;height:16px}#zSol{left:4px;top:-3px;width:34px;height:4px}#zSag{left:4px;bottom:-3px;width:34px;height:4px}
 #zirhSem i.hasar{background:#ff8a3d}#zirhSem i.yok{background:#ff3b30;opacity:.22}
 #aynaCerceve{border:5px solid #161a22;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.15);box-sizing:border-box}
-#hizgost{left:50%;bottom:14px;transform:translateX(-50%);text-align:center;background:rgba(8,12,22,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.35);border-radius:14px;padding:6px 18px 8px;min-width:118px}
+#hizgost{right:var(--sr);bottom:146px;left:auto;transform:none;text-align:center;background:rgba(8,12,22,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.35);border-radius:14px;padding:6px 14px 8px;min-width:124px}
 #hizUst{display:flex;align-items:baseline;justify-content:center;gap:8px}
 #hizgost b{font-size:32px;display:inline-block;line-height:1;font-variant-numeric:tabular-nums}
 #vites{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:rgba(255,210,63,.18);border:1px solid rgba(255,210,63,.55);color:#ffd23f;font-size:13px;font-weight:900}
@@ -65,8 +65,8 @@ body.hayattaMod #nitroBar,body.hayattaMod #nitroEtiket,body.hayattaMod #nitroBtn
 #denemePanel button:active{transform:scale(.94)}
 #denemePanel button.duvarBtn{border-color:#ff4b2b;color:#ffb4a2}
 #denemePanel button.duvarBtn:hover{background:#ff3b1f;color:#fff}
-#nitroBtn{height:76px;background:rgba(20,90,150,.65);border-color:rgba(110,225,255,.75);color:#bdf3ff}
-#nitroBtn.basili{background:rgba(56,217,255,.75);color:#081220}
+#nitroBtn{width:70px;height:70px;border-radius:16px;border:2px solid rgba(110,225,255,.8);background:rgba(20,90,150,.72);color:#bdf3ff;font:inherit;font-size:12px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0;box-shadow:0 4px 16px rgba(36,182,255,.28)}
+#nitroBtn.basili{background:rgba(56,217,255,.85);color:#081220}
 #mesaj{left:50%;top:36%;transform:translate(-50%,-50%);font-size:72px;font-weight:900;color:#ffd23f;text-shadow:0 4px 0 #a3261b,0 10px 28px rgba(0,0,0,.6);white-space:nowrap}
 #mesaj.pop{animation:mesajPop .38s cubic-bezier(.15,1.4,.35,1)}
 @keyframes mesajPop{0%{transform:translate(-50%,-50%) scale(.45);opacity:0}65%{transform:translate(-50%,-50%) scale(1.08);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
@@ -92,14 +92,14 @@ body.jiroMod #direksiyon,body.jiroMod #okTuslar{display:none}
 .pedal.basili{background:rgba(255,210,63,.55)}
 #gaz{height:118px}
 #fren{height:82px}
-#silahlar{right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
-.silah{position:relative;width:74px;height:74px;animation:gel .3s ease-out;border-radius:16px;border:2px solid rgba(255,255,255,.5);background:rgba(8,12,22,.58);color:#fff;font:inherit;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;padding:0}
+#silahlar{left:50%;bottom:var(--sb);right:auto;top:auto;transform:translateX(-50%);display:flex;flex-direction:row;align-items:center;gap:10px}
+.silah{position:relative;width:70px;height:70px;animation:gel .3s ease-out;border-radius:16px;border:2px solid rgba(255,255,255,.5);background:rgba(8,12,22,.62);color:#fff;font:inherit;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;padding:0}
 .silah svg{width:30px;height:30px}
 .silah .tus{font-size:10px;opacity:.75}
 .silah .adet{position:absolute;top:-8px;right:-8px;background:#ffd23f;color:#111;border-radius:12px;min-width:22px;height:22px;font-size:13px;display:grid;place-items:center;font-weight:800}
 .silah.bos{display:none}
 .silah .adet{display:none}.silah.cok .adet{display:grid}
-#yuva{font-size:11px;font-weight:800;text-align:center;background:rgba(8,12,22,.55);border-radius:8px;padding:3px 0;letter-spacing:1px}
+#yuva{display:none}
 #canKutu.vurus{animation:vurus .35s}
 @keyframes vurus{0%{background:rgba(220,40,30,.85)}100%{background:rgba(8,12,22,.55)}}
 @keyframes gel{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
@@ -178,16 +178,16 @@ details.bilgi[open] summary{margin-bottom:8px}
   #okTuslar{left:var(--sl);bottom:var(--sb);gap:8px}
   #okTuslar button{width:66px;height:78px;font-size:28px;border-radius:14px}
   #harita{left:var(--sl);bottom:calc(var(--sb) + 124px);width:84px;height:84px;border-radius:11px}
-  #pedallar{right:var(--sr);bottom:var(--sb);gap:7px}
-  .pedal{width:54px;font-size:11px;border-radius:11px}
-  #gaz{width:60px;height:92px}#fren{height:68px}#nitroBtn{width:50px;height:62px}
-  #silahlar{right:var(--sr);bottom:calc(var(--sb) + 100px);top:auto;transform:none;flex-direction:row;align-items:center;gap:7px}
-  #yuva{display:none}
-  .silah{width:56px;height:56px;border-radius:13px;font-size:9px;gap:0}
+  #pedallar{right:var(--sr);bottom:var(--sb);gap:8px}
+  .pedal{width:56px;font-size:11px;border-radius:11px}
+  #gaz{width:62px;height:94px}#fren{height:70px}
+  #silahlar{left:50%;bottom:var(--sb);right:auto;top:auto;transform:translateX(-50%);flex-direction:row;align-items:center;gap:8px}
+  #nitroBtn{width:58px;height:58px;border-radius:14px;font-size:10px}
+  .silah{width:58px;height:58px;border-radius:14px;font-size:9px;gap:0}
   .silah svg{width:24px;height:24px}.silah .tus{display:none}
   .silah .adet{min-width:18px;height:18px;font-size:11px;top:-6px;right:-6px}
-  #hizgost{bottom:var(--sb);padding:4px 12px 6px;min-width:94px;border-radius:11px}
-  #hizgost b{font-size:22px}#vites{width:18px;height:18px;font-size:11px}#hizgost span.birim{font-size:9px}
+  #hizgost{right:var(--sr);bottom:calc(var(--sb) + 102px);left:auto;transform:none;padding:4px 10px 6px;min-width:108px;border-radius:11px}
+  #hizgost b{font-size:21px}#vites{width:18px;height:18px;font-size:11px}#hizgost span.birim{font-size:9px}
   #rpmBar{height:4px;margin-top:3px}#nitroBar{height:5px;margin-top:3px}#nitroEtiket{font-size:8px;margin-top:2px}
   #ruletKutu{top:18%;padding:7px 14px;gap:10px}#ruletIkon{width:36px;height:36px}#ruletIkon svg{width:26px;height:26px}#ruletAd{font-size:15px;min-width:100px}
   #mesaj{font-size:46px}#bildirim{font-size:15px;top:54%}#tehditUyari{top:18%;font-size:13px;padding:4px 12px}
@@ -264,6 +264,7 @@ details.bilgi[open] summary{margin-bottom:8px}
 <canvas class="hud" id="harita" width="300" height="300"></canvas>
 <div class="kontrol" id="silahlar">
   <div id="yuva">EŞYA 0/2</div>
+  <button id="nitroBtn">NİTRO<br>⚡</button>
   <button class="silah" data-s="kalkan"><svg viewBox="0 0 40 40"><path d="M20 3 L35 9 Q34 28 20 37 Q6 28 5 9 Z" fill="#57d2ff"/><path d="M20 9 L29 13 Q28 26 20 31 Z" fill="#c6f0ff"/></svg>Kalkan<span class="tus">1 / Z</span><span class="adet">0</span></button>
   <button class="silah" data-s="bomba"><svg viewBox="0 0 40 40"><circle cx="19" cy="23" r="13" fill="#39424f"/><circle cx="15" cy="19" r="4" fill="#6b7686"/><rect x="24" y="6" width="6" height="8" rx="2" fill="#8a6a3c" transform="rotate(30 27 10)"/><circle cx="31" cy="5" r="3" fill="#ff8a3d"/></svg>Mayın<span class="tus">2 / X</span><span class="adet">0</span></button>
   <button class="silah" data-s="roket"><svg viewBox="0 0 40 40"><g transform="rotate(45 20 20)"><path d="M20 3 Q27 12 26 28 L14 28 Q13 12 20 3Z" fill="#ff4f4f"/><circle cx="20" cy="15" r="3.2" fill="#eef3f8"/><path d="M14 22 L8 33 L14 30Z M26 22 L32 33 L26 30Z" fill="#a61d1d"/><path d="M16 29 L20 38 L24 29Z" fill="#ffb03a"/></g></svg>Roket<span class="tus">3 / C</span><span class="adet">0</span></button>
@@ -280,7 +281,6 @@ details.bilgi[open] summary{margin-bottom:8px}
   <button class="silah" data-s="tokmak"><svg viewBox="0 0 40 40"><g transform="rotate(-35 20 20)"><rect x="17" y="14" width="6" height="22" rx="2" fill="#c28547" stroke="#6b3e1b" stroke-width="1.5"/><rect x="8" y="5" width="24" height="12" rx="3" fill="#9c5c27" stroke="#542e12" stroke-width="1.8"/><rect x="10" y="5" width="3" height="12" fill="#64748b"/><rect x="27" y="5" width="3" height="12" fill="#64748b"/></g></svg>Tokmak<span class="tus">Y</span><span class="adet">0</span></button>
 </div>
 <div class="kontrol" id="pedallar">
-  <button class="pedal" id="nitroBtn">NİTRO<br>⚡</button>
   <button class="pedal" id="fren">FREN<br>↓</button>
   <button class="pedal" id="gaz">GAZ<br>↑</button>
 </div>
