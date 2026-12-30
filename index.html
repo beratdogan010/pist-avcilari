@@ -65,8 +65,9 @@ body.hayattaMod #nitroBar,body.hayattaMod #nitroEtiket,body.hayattaMod #nitroBtn
 #denemePanel button:active{transform:scale(.94)}
 #denemePanel button.duvarBtn{border-color:#ff4b2b;color:#ffb4a2}
 #denemePanel button.duvarBtn:hover{background:#ff3b1f;color:#fff}
-#nitroBtn{width:70px;height:70px;border-radius:16px;border:2px solid rgba(110,225,255,.8);background:rgba(20,90,150,.72);color:#bdf3ff;font:inherit;font-size:12px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0;box-shadow:0 4px 16px rgba(36,182,255,.28)}
+#nitroBtn{width:70px;height:70px;animation:gel .3s ease-out;border-radius:16px;border:2px solid rgba(110,225,255,.8);background:rgba(20,90,150,.72);color:#bdf3ff;font:inherit;font-size:12px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0;box-shadow:0 4px 16px rgba(36,182,255,.28)}
 #nitroBtn.basili{background:rgba(56,217,255,.85);color:#081220}
+#nitroBtn.bos{display:none}
 #mesaj{left:50%;top:36%;transform:translate(-50%,-50%);font-size:72px;font-weight:900;color:#ffd23f;text-shadow:0 4px 0 #a3261b,0 10px 28px rgba(0,0,0,.6);white-space:nowrap}
 #mesaj.pop{animation:mesajPop .38s cubic-bezier(.15,1.4,.35,1)}
 @keyframes mesajPop{0%{transform:translate(-50%,-50%) scale(.45);opacity:0}65%{transform:translate(-50%,-50%) scale(1.08);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
@@ -264,7 +265,7 @@ details.bilgi[open] summary{margin-bottom:8px}
 <canvas class="hud" id="harita" width="300" height="300"></canvas>
 <div class="kontrol" id="silahlar">
   <div id="yuva">EŞYA 0/2</div>
-  <button id="nitroBtn">NİTRO<br>⚡</button>
+  <button id="nitroBtn" class="bos">NİTRO<br>⚡</button>
   <button class="silah" data-s="kalkan"><svg viewBox="0 0 40 40"><path d="M20 3 L35 9 Q34 28 20 37 Q6 28 5 9 Z" fill="#57d2ff"/><path d="M20 9 L29 13 Q28 26 20 31 Z" fill="#c6f0ff"/></svg>Kalkan<span class="tus">1 / Z</span><span class="adet">0</span></button>
   <button class="silah" data-s="bomba"><svg viewBox="0 0 40 40"><circle cx="19" cy="23" r="13" fill="#39424f"/><circle cx="15" cy="19" r="4" fill="#6b7686"/><rect x="24" y="6" width="6" height="8" rx="2" fill="#8a6a3c" transform="rotate(30 27 10)"/><circle cx="31" cy="5" r="3" fill="#ff8a3d"/></svg>Mayın<span class="tus">2 / X</span><span class="adet">0</span></button>
   <button class="silah" data-s="roket"><svg viewBox="0 0 40 40"><g transform="rotate(45 20 20)"><path d="M20 3 Q27 12 26 28 L14 28 Q13 12 20 3Z" fill="#ff4f4f"/><circle cx="20" cy="15" r="3.2" fill="#eef3f8"/><path d="M14 22 L8 33 L14 30Z M26 22 L32 33 L26 30Z" fill="#a61d1d"/><path d="M16 29 L20 38 L24 29Z" fill="#ffb03a"/></g></svg>Roket<span class="tus">3 / C</span><span class="adet">0</span></button>
@@ -2842,10 +2843,10 @@ function adim(dt) {
     const alev = c.puskurTur === 'alev', yon = alev ? c.ang : c.ang + Math.PI, fx = Math.cos(yon), fz = Math.sin(yon), L = c.m.T.L / 2 + 0.25, nx = c.x + fx * L, nz = c.z + fz * L;
     for (let i = 0; i < 5; i++) {
       const a = yon + (Math.random() - 0.5) * PUSKUR_ACI * 1.6, v = 20 + Math.random() * 10, vx = c.vx + Math.cos(a) * v, vz = c.vz + Math.sin(a) * v;
-      if (alev) ates.ekle(nx, 0.7, nz, vx, 0.6 + Math.random() * 1.6, vz, 0.42 + Math.random() * 0.15, 0.45, 2.6, 1, 0.38 + Math.random() * 0.35, 0.08);
-      else ates.ekle(nx, 0.7, nz, vx, 0.3 + Math.random(), vz, 0.4 + Math.random() * 0.15, 0.3, 1.5, 0.5, 0.82, 1);
+      if (alev) ates.ekle(nx, 0.55, nz, vx, 0.25 + Math.random() * 0.9, vz, 0.4 + Math.random() * 0.14, 0.42, 2.1, 1, 0.38 + Math.random() * 0.35, 0.08);
+      else ates.ekle(nx, 0.65, nz, vx, 0.25 + Math.random() * 0.8, vz, 0.4 + Math.random() * 0.15, 0.3, 1.5, 0.5, 0.82, 1);
     }
-    if (Math.random() < (alev ? 0.5 : 0.3)) { const v = 16 + Math.random() * 6; duman.ekle(nx + fx * 4, 1, nz + fz * 4, c.vx + fx * v, 1, c.vz + fz * v, 0.6, 0.8, alev ? 3.2 : 1.8, alev ? 0.25 : 0.8, alev ? 0.22 : 0.9, alev ? 0.2 : 1, alev ? 0.5 : 0.14); }
+    if (Math.random() < (alev ? 0.35 : 0.3)) { const v = 16 + Math.random() * 6; duman.ekle(nx + fx * 4, 0.85, nz + fz * 4, c.vx + fx * v, 0.6, c.vz + fz * v, 0.55, 0.7, alev ? 2.2 : 1.8, alev ? 0.25 : 0.8, alev ? 0.22 : 0.9, alev ? 0.2 : 1, alev ? 0.32 : 0.14); }
     if (c.puskurTik <= 0) {
       c.puskurTik += 0.5;
       for (const o of G.araclar) {
@@ -2970,21 +2971,21 @@ function kameraGuncelle(dt) {
   const v = Math.hypot(p.vx, p.vz);
   if (kam.ilk) kam.a = p.ang;
   else kam.a += wrapA(p.ang - kam.a) * (1 - Math.exp(-6.5 * dt));
-  // Araca yakın, sürükleyici arkadan takip açısı
-  const mesafe = 7.8 + clamp(v / MAXV, 0, 1.3) * 1.1;
-  const yukseklik = 3.25 + clamp(v / MAXV, 0, 1.3) * 0.25;
+  // Araca yakın ama hafif daha yüksek ve öne eğimli takip açısı (ön görüşü kapatmaz)
+  const mesafe = 7.2 + clamp(v / MAXV, 0, 1.3) * 1.0;
+  const yukseklik = 4.45 + clamp(v / MAXV, 0, 1.3) * 0.25;
   const cx = p.rx - Math.cos(kam.a) * mesafe;
   const cy = yukseklik + p.ry * 0.45;
   const cz = p.rz - Math.sin(kam.a) * mesafe;
-  const hx = p.rx + Math.cos(p.ang) * 7.5;
-  const hz = p.rz + Math.sin(p.ang) * 7.5;
+  const hx = p.rx + Math.cos(p.ang) * 8.5;
+  const hz = p.rz + Math.sin(p.ang) * 8.5;
   const k = kam.ilk ? 1 : 1 - Math.exp(-9 * dt), kh = kam.ilk ? 1 : 1 - Math.exp(-10 * dt);
   kam.hx += (hx - kam.hx) * kh; kam.hz += (hz - kam.hz) * kh;
   kam.x += (cx - kam.x) * k; kam.y += (cy - kam.y) * k; kam.z += (cz - kam.z) * k;
   if (kam.ilk) kam.ilk = false;
   const sx = (Math.random() - 0.5) * G.sarsinti, sz = (Math.random() - 0.5) * G.sarsinti;
   kamera.position.set(kam.x + sx, kam.y + sz * 0.4, kam.z + sz);
-  kamera.lookAt(kam.hx + sx, 1.3 + p.ry * 0.3, kam.hz + sz);
+  kamera.lookAt(kam.hx + sx, 1.15 + p.ry * 0.3, kam.hz + sz);
   // dinamik FOV: hız arttıkça görüş açısı hafif genişler
   const tabanFov = 58;
   const hedefFov = tabanFov + clamp((v - 18) / (MAXV - 14), 0, 1.2) * 10;
@@ -3076,6 +3077,9 @@ function silahGuncelle() {
     b.classList.toggle('cok', var_ && n > 1); b.querySelector('.adet').textContent = n;
   });
   $('yuva').textContent = 'EŞYA ' + p.envanter.length + '/' + esyaMax();
+  const nitroVar = G.mod !== 'hayatta' && (p.nitro || 0) > 1;
+  $('nitroBtn').classList.toggle('bos', !nitroVar);
+  if (!nitroVar && pedalNitro) { pedalNitro = false; $('nitroBtn').classList.remove('basili'); }
 }
 let sonHud = 0;
 function hudGuncelle() {
@@ -3100,6 +3104,9 @@ function hudGuncelle() {
   $('vites').textContent = p.vf < -0.5 ? 'R' : String(G.vites || 1);
   $('rpmDolu').style.width = Math.round((G.rpm || 0) * 100) + '%';
   $('nitroDolu').style.width = Math.round(p.nitro || 0) + '%';
+  const nitroVar = G.mod !== 'hayatta' && (p.nitro || 0) > 1;
+  $('nitroBtn').classList.toggle('bos', !nitroVar);
+  if (!nitroVar && pedalNitro) { pedalNitro = false; $('nitroBtn').classList.remove('basili'); }
   // gelen roket uyarısı
   const roketTehdit = G.durum === 'yaris' && !p.elendi && G.roketler.some(r => r.hedef === p && Math.hypot(r.x - p.x, r.z - p.z) < 75);
   $('tehditUyari').classList.toggle('acik', roketTehdit);
