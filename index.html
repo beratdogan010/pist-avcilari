@@ -86,7 +86,7 @@ body.hayattaMod #nitroBar,body.hayattaMod #nitroEtiket,body.hayattaMod #nitroBtn
 #okTuslar button.basili{background:rgba(255,210,63,.55)}
 body.okMod #okTuslar{display:flex}body.okMod #direksiyon{display:none}
 body.jiroMod #direksiyon,body.jiroMod #okTuslar{display:none}
-#kameraBtn{display:none!important}
+#kameraBtn{left:60px;top:112px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(8,12,22,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:0 12px;cursor:pointer}
 #harita{left:16px;bottom:180px;width:150px;height:150px;border-radius:14px;background:rgba(8,12,22,.5)}
 #pedallar{right:16px;bottom:16px;display:flex;gap:10px;align-items:flex-end}
 .pedal{width:64px;border-radius:12px;border:2px solid rgba(255,255,255,.55);background:rgba(8,12,22,.55);color:#fff;font:inherit;font-weight:800;font-size:12px;cursor:pointer}
@@ -105,7 +105,6 @@ body.jiroMod #direksiyon,body.jiroMod #okTuslar{display:none}
 @keyframes vurus{0%{background:rgba(220,40,30,.85)}100%{background:rgba(8,12,22,.55)}}
 @keyframes gel{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 .silah.etkin{box-shadow:0 0 0 3px #57d2ff}
-#kameraBtn{right:12px;top:128px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(8,12,22,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:0 12px;cursor:pointer}
 #durBtn{left:12px;top:112px;width:40px;height:36px;border-radius:10px;border:0;background:rgba(8,12,22,.55);color:#fff;font-weight:800;cursor:pointer}
 .ekran{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(6,10,20,.72);padding:16px;box-sizing:border-box;text-align:center;overflow:auto;touch-action:pan-y}
 .ekran.acik{display:flex}
@@ -249,7 +248,7 @@ details.bilgi[open] summary{margin-bottom:8px}
 <div class="hud" id="mesaj"></div>
 <div class="hud" id="bildirim"></div>
 
-<button class="kontrol" id="kameraBtn">Kamera: Yukarıdan (K)</button>
+<button class="kontrol" id="kameraBtn">📷 Yakın</button>
 <button class="kontrol" id="durBtn" aria-label="Duraklat">II</button>
 <svg class="kontrol" id="direksiyon" viewBox="-100 -100 200 200">
   <g id="direksiyonG">
@@ -267,7 +266,7 @@ details.bilgi[open] summary{margin-bottom:8px}
   <div id="yuva">EŞYA 0/2</div>
   <button id="nitroBtn" class="bos">NİTRO<br>⚡</button>
   <button class="silah" data-s="kalkan"><svg viewBox="0 0 40 40"><path d="M20 3 L35 9 Q34 28 20 37 Q6 28 5 9 Z" fill="#57d2ff"/><path d="M20 9 L29 13 Q28 26 20 31 Z" fill="#c6f0ff"/></svg>Kalkan<span class="tus">1 / Z</span><span class="adet">0</span></button>
-  <button class="silah" data-s="bomba"><svg viewBox="0 0 40 40"><circle cx="19" cy="23" r="13" fill="#39424f"/><circle cx="15" cy="19" r="4" fill="#6b7686"/><rect x="24" y="6" width="6" height="8" rx="2" fill="#8a6a3c" transform="rotate(30 27 10)"/><circle cx="31" cy="5" r="3" fill="#ff8a3d"/></svg>Mayın<span class="tus">2 / X</span><span class="adet">0</span></button>
+  <button class="silah" data-s="bomba"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="24" rx="16" ry="9" fill="#2f363d" stroke="#5b6672" stroke-width="2"/><ellipse cx="20" cy="21" rx="15" ry="7.5" fill="#414b54"/><ellipse cx="20" cy="18.5" rx="9" ry="4.5" fill="#59646f" stroke="#222830" stroke-width="1.5"/><circle cx="20" cy="18" r="3" fill="#ff2e2e"/><circle cx="19" cy="17" r="1" fill="#ffb8b8"/><rect x="8" y="21" width="3" height="2" rx=".7" fill="#ffd23f"/><rect x="29" y="21" width="3" height="2" rx=".7" fill="#ffd23f"/><rect x="18.5" y="26" width="3" height="2" rx=".7" fill="#ffd23f"/></svg>Mayın<span class="tus">2 / X</span><span class="adet">0</span></button>
   <button class="silah" data-s="roket"><svg viewBox="0 0 40 40"><g transform="rotate(45 20 20)"><path d="M20 3 Q27 12 26 28 L14 28 Q13 12 20 3Z" fill="#ff4f4f"/><circle cx="20" cy="15" r="3.2" fill="#eef3f8"/><path d="M14 22 L8 33 L14 30Z M26 22 L32 33 L26 30Z" fill="#a61d1d"/><path d="M16 29 L20 38 L24 29Z" fill="#ffb03a"/></g></svg>Roket<span class="tus">3 / C</span><span class="adet">0</span></button>
   <button class="silah" data-s="emp"><svg viewBox="0 0 40 40"><path d="M23 3 L9 22 L18 22 L15 37 L31 16 L22 16 Z" fill="#b68cff" stroke="#efe6ff" stroke-width="2" stroke-linejoin="round"/></svg>EMP<span class="tus">4 / V</span><span class="adet">0</span></button>
   <button class="silah" data-s="tamir"><svg viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="8" fill="#3fd17a"/><path d="M17 11h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#fff"/></svg>Tamir<span class="tus">5 / B</span><span class="adet">0</span></button>
@@ -299,6 +298,7 @@ details.bilgi[open] summary{margin-bottom:8px}
     <button class="b" id="basla">Yarışa başla</button>
     <button class="b gri" id="garajBtn">Garaj</button>
     <button class="b gri" id="ayarBtn">Ayarlar</button>
+    <button class="b gri" id="cikisBtn" style="background:#5c2024;color:#ffd4d4">Oyundan çık</button>
   </div>
   <details class="bilgi"><summary>Nasıl oynanır</summary>
     <b>Sür:</b> ↑ gaz, ↓ fren ve geri vites, ← → direksiyon. <b>SPACE</b> ile drift yapıp nitro doldur, <b>SHIFT / E</b> (veya NİTRO tuşu) ile turbo bas! Pistteki parlak <b>hızlanma şeritleri</b> seni anında fırlatır.<br>
@@ -326,6 +326,13 @@ details.bilgi[open] summary{margin-bottom:8px}
   <button class="b" id="devamBtn">Devam</button>
   <button class="b gri" id="yenidenBtn">Yeniden başla</button>
   <button class="b gri" id="anaBtn1">Ana ekran</button>
+  <button class="b gri" id="cikisBtn2" style="background:#5c2024;color:#ffd4d4">Oyundan çık</button>
+</div>
+
+<div class="ekran" id="cikisEkran">
+  <h2>Oyundan Çıkıldı</h2>
+  <p class="alt">Pist Avcıları kapatıldı. Sekmeyi kapatabilir veya tekrar dönebilirsin.</p>
+  <button class="b" id="tekrarAcBtn">Oyuna Geri Dön</button>
 </div>
 
 <div class="ekran" id="bitis">
@@ -344,7 +351,7 @@ const TAU = Math.PI * 2, TUR = 3, W = 14;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 // ---------- Kayıt (puan, garaj, ayarlar tarayıcıda saklanır) ----------
 const KAYIT_ANAHTAR = 'pistAvcilariKayit';
-const kayit = { puan: 0, arac: 0, sahip: [0], yukselt: {}, gorunum: {}, ses: true, sfxVol: 0.75, muzikVol: 0.45, kontrol: 'direksiyon' };
+const kayit = { puan: 0, arac: 0, sahip: [0], yukselt: {}, gorunum: {}, ses: true, sfxVol: 0.75, muzikVol: 0.45, kontrol: 'direksiyon', kamera: 0 };
 try { const k = JSON.parse(localStorage.getItem(KAYIT_ANAHTAR) || 'null'); if (k) { Object.assign(kayit, k); if (k.sfxVol === undefined) kayit.sfxVol = k.ses === false ? 0 : 0.75; if (k.muzikVol === undefined) kayit.muzikVol = k.ses === false ? 0 : 0.45; } else if (localStorage.getItem('pistAvcilariKontrol') === 'ok') kayit.kontrol = 'ok'; } catch (e) {}
 function kaydet() { try { localStorage.setItem(KAYIT_ANAHTAR, JSON.stringify(kayit)); } catch (e) {} }
 const wrapA = a => { while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return a; };
@@ -1600,7 +1607,7 @@ function yeniYaris() {
     G.araclar.push({
       id: k, ad: deneme && k ? 'Hedef ' + k : AD[k], oyuncu: k === 0, ai: k !== 0, m: modeller[k],
       x: px, z: pz, y: 0, vy: 0, ang: pang, vx: 0, vz: 0, idx, s: idx * pist.sp, d: yan, tur: -1, ilerleme: 0,
-      bitti: false, bitisT: 0, sira: k, direksiyon: 0, gaz: 0, fren: false, drift: false, nitro: hayatta ? 0 : 100, nitroAktif: false, boostT: 0, kutuBekle: 0, gorselDon: 0, don: 0, emp: 0, kalkan: 0, carpT: 0, takiliT: 0, tersT: 0,
+      bitti: false, bitisT: 0, sira: k, direksiyon: 0, gaz: 0, fren: false, drift: false, nitro: 0, nitroAktif: false, boostT: 0, kutuBekle: 0, gorselDon: 0, don: 0, emp: 0, kalkan: 0, carpT: 0, takiliT: 0, tersT: 0,
       yetenek: yetenek[k] * (k ? (deneme ? 0.65 : 0.985 + Math.random() * 0.03) : 1), serit: [0, 0.35, -0.3, 0.5, -0.45, 0.15][k],
       envanter: hayatta ? ['tufek'] : [], can: 100, zirhKalkan: arenaMi ? 60 : 0, zirh: arenaMi ? { on: 40, arka: 35, sol: 35, sag: 35 } : { on: 0, arka: 0, sol: 0, sag: 0 }, ortaSure: 30, patlakT: 0, duvarT: 0, duvarSonX: null, duvarSonZ: null, testereT: 0, testereTik: 0, tokmakT: 0, tokmakVurdu: false, kalkanSure: 0, elendi: false, elenmeT: 0, takla: 0, aiT: 1.5 + Math.random() * 1.5, teker: 0,
       egimP: 0, egimR: 0, bantK: 1, tavuk: 0, tufekT: 0, tufekAtis: 0, puskurT: 0, puskurTur: '', puskurTik: 0, yanT: 0, buzT: 0, adet: {}, ozel: k ? AI_OZ : tipOzellik(kayit.arac), vfOnce: 0, angOnce: pang, ox: px, oz: pz, oy: 0, oa: pang, rx: px, rz: pz, ry: 0, ra: pang, kalkanVurus: 0, izSol: null, izSag: null
@@ -1913,21 +1920,76 @@ const alevGeo = (() => { const g = new THREE.ConeGeometry(0.14, 0.9, 10); g.rota
 const roketAlevMat = new THREE.MeshBasicMaterial({ color: 0xffb04a, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
 const roketMat = new THREE.MeshStandardMaterial({ color: 0xe8352a, metalness: 0.4, roughness: 0.35 });
 const roketUcMat = new THREE.MeshStandardMaterial({ color: 0xeeeeee, metalness: 0.6, roughness: 0.25 });
-const bombaGeo = new THREE.SphereGeometry(0.45, 20, 14);
-const bombaMat = new THREE.MeshStandardMaterial({ color: 0x2c333d, metalness: 0.7, roughness: 0.35 });
-const isikGeo = new THREE.SphereGeometry(0.12, 10, 8);
-// Çivi tuzağı ve yağ birikintisi geometrileri/dokuları
+// Gerçekçi yassı kara mayını geometrileri (gövde, kenar halkası, baskı plakası, dişler, kırmızı LED)
+const bombaGeo = new THREE.CylinderGeometry(0.60, 0.72, 0.22, 16);
+const bombaPlakaGeo = new THREE.CylinderGeometry(0.35, 0.40, 0.09, 16);
+const bombaHalkaGeo = new THREE.TorusGeometry(0.63, 0.05, 8, 16); bombaHalkaGeo.rotateX(Math.PI / 2);
+const bombaDisGeo = new THREE.BoxGeometry(0.14, 0.08, 0.09);
+const bombaMat = new THREE.MeshStandardMaterial({ color: 0x343d36, metalness: 0.55, roughness: 0.48 });
+const bombaPlakaMat = new THREE.MeshStandardMaterial({ color: 0x4e5750, metalness: 0.65, roughness: 0.35 });
+const bombaSariMat = new THREE.MeshStandardMaterial({ color: 0xe6b822, metalness: 0.25, roughness: 0.45 });
+const isikGeo = new THREE.SphereGeometry(0.09, 10, 8);
+// Çivi tuzağı ve gerçekçi organik yağ birikintisi geometrileri/dokuları
 const civiKonGeo = new THREE.ConeGeometry(0.11, 0.42, 6);
-const yagT = doku(tuval(128, 128, (g, w, h) => {
-  const gr = g.createRadialGradient(64, 64, 8, 64, 64, 60);
-  gr.addColorStop(0, 'rgba(10,12,18,.95)'); gr.addColorStop(0.55, 'rgba(18,22,34,.88)'); gr.addColorStop(0.82, 'rgba(42,24,68,.55)'); gr.addColorStop(1, 'rgba(10,12,18,0)');
-  g.fillStyle = gr; g.beginPath(); g.arc(64, 64, 60, 0, TAU); g.fill();
-  g.fillStyle = 'rgba(70,190,190,.28)'; g.beginPath(); g.ellipse(48, 52, 22, 10, -0.4, 0, TAU); g.fill();
-  g.fillStyle = 'rgba(155,75,220,.28)'; g.beginPath(); g.ellipse(76, 74, 18, 9, 0.5, 0, TAU); g.fill();
+const yagT = doku(tuval(256, 256, (g, w, h) => {
+  g.clearRect(0, 0, w, h);
+  // Gerçek sıvı motor yağı: keskin ıslak kenarlı organik çok loblu birikinti
+  const anaSekil = () => {
+    g.beginPath();
+    g.moveTo(62, 92);
+    g.bezierCurveTo(82, 46, 148, 38, 178, 72);
+    g.bezierCurveTo(212, 74, 226, 122, 202, 152);
+    g.bezierCurveTo(214, 188, 170, 218, 134, 204);
+    g.bezierCurveTo(100, 222, 54, 198, 56, 162);
+    g.bezierCurveTo(28, 142, 34, 102, 62, 92);
+    g.closePath();
+  };
+  // Dışta çok ince ıslak asfalt kenar halkası
+  g.save();
+  anaSekil();
+  g.shadowColor = 'rgba(10,12,18,0.55)'; g.shadowBlur = 5;
+  const taban = g.createRadialGradient(118, 118, 12, 128, 128, 105);
+  taban.addColorStop(0, '#050609');
+  taban.addColorStop(0.75, '#0b0e14');
+  taban.addColorStop(1, '#141923');
+  g.fillStyle = taban; g.fill();
+  g.restore();
+  // İçte sadece organik şeklin içinde kalan gökkuşağı yağ tabakası + parlak ıslak yansıma
+  g.save();
+  anaSekil(); g.clip();
+  const sef = [
+    [98, 96, 58, 22, -0.35, 'rgba(38,185,195,0.34)'],
+    [154, 148, 54, 20, 0.42, 'rgba(155,70,220,0.32)'],
+    [142, 92, 42, 14, -0.18, 'rgba(220,165,45,0.24)'],
+    [94, 156, 44, 16, 0.65, 'rgba(60,130,235,0.26)']
+  ];
+  for (const [x, y, rx, ry, rot, renk] of sef) {
+    const pg = g.createRadialGradient(x, y, 2, x, y, rx);
+    pg.addColorStop(0, renk); pg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.save(); g.translate(x, y); g.rotate(rot);
+    g.fillStyle = pg; g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, TAU); g.fill();
+    g.restore();
+  }
+  // Keskin ıslak sıvı ışık yansıması (specular highlight)
+  g.fillStyle = 'rgba(225,240,255,0.34)';
+  g.beginPath(); g.ellipse(98, 86, 26, 9, -0.45, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.45)';
+  g.beginPath(); g.ellipse(90, 82, 11, 3.5, -0.45, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(200,225,255,0.22)';
+  g.beginPath(); g.ellipse(162, 118, 16, 6, 0.35, 0, TAU); g.fill();
+  g.restore();
+  // Kenarlara sıçramış keskin küçük yağ damlacıkları
+  const damla = [[30, 88, 7, 5, 0.2], [224, 96, 8, 5, -0.4], [210, 198, 9, 6, 0.5], [46, 196, 7, 5, -0.2], [136, 32, 6, 4, 0.1], [108, 224, 7, 5, 0.6]];
+  for (const [x, y, rx, ry, rot] of damla) {
+    g.fillStyle = '#090b10';
+    g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(220,235,255,0.32)';
+    g.beginPath(); g.ellipse(x - rx * 0.25, y - ry * 0.25, rx * 0.35, ry * 0.28, rot, 0, TAU); g.fill();
+  }
 }), 1, 1);
 yagT.wrapS = yagT.wrapT = THREE.ClampToEdgeWrapping;
-const yagGeo = new THREE.CircleGeometry(3.1, 24).rotateX(-Math.PI / 2);
-const yagMat = new THREE.MeshPhysicalMaterial({ map: yagT, transparent: true, roughness: 0.08, metalness: 0.55, clearcoat: 1, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+const yagGeo = new THREE.PlaneGeometry(6.8, 6.8).rotateX(-Math.PI / 2);
+const yagMat = new THREE.MeshPhysicalMaterial({ map: yagT, transparent: true, roughness: 0.04, metalness: 0.25, clearcoat: 1, clearcoatRoughness: 0.04, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
 // Tron tarzı parlayan kırmızı/turuncu Işık Duvarı dokusu ve geometrisi
 const duvarT = doku(tuval(64, 128, (g, w, h) => {
   const gr = g.createLinearGradient(0, 0, 0, h);
@@ -1965,9 +2027,16 @@ function silahAt(c, tur) {
     if (c.oyuncu) ekranFlas('kalkan', 0.35);
     if (sesli) ses.kalkanAc(uz);
   } else if (tur === 'bomba') {
-    const m = new THREE.Group(), gv = new THREE.Mesh(bombaGeo, bombaMat); gv.castShadow = true; m.add(gv);
-    const lm = new THREE.MeshBasicMaterial({ color: 0xff2a2a }), l = new THREE.Mesh(isikGeo, lm); l.position.y = 0.45; m.add(l);
-    const b = { x: c.x - fx * 3.2, z: c.z - fz * 3.2, y: 0.9, vy: 0, vx: c.vx * 0.3 - fx * 2, vz: c.vz * 0.3 - fz * 2, kur: 0.8, t: 0, sahip: c, m, lm };
+    const m = new THREE.Group();
+    const gv = new THREE.Mesh(bombaGeo, bombaMat); gv.castShadow = true; m.add(gv);
+    const halka = new THREE.Mesh(bombaHalkaGeo, bombaPlakaMat); halka.position.y = 0.02; m.add(halka);
+    const plaka = new THREE.Mesh(bombaPlakaGeo, bombaPlakaMat); plaka.position.y = 0.13; plaka.castShadow = true; m.add(plaka);
+    for (let s = 0; s < 6; s++) {
+      const a = (s / 6) * TAU, dis = new THREE.Mesh(bombaDisGeo, s % 2 ? bombaPlakaMat : bombaSariMat);
+      dis.position.set(Math.cos(a) * 0.52, 0.11, Math.sin(a) * 0.52); dis.rotation.y = -a; m.add(dis);
+    }
+    const lm = new THREE.MeshBasicMaterial({ color: 0xff2a2a }), l = new THREE.Mesh(isikGeo, lm); l.position.y = 0.19; m.add(l);
+    const b = { x: c.x - fx * 3.2, z: c.z - fz * 3.2, y: 0.6, vy: 0, vx: c.vx * 0.3 - fx * 2, vz: c.vz * 0.3 - fz * 2, kur: 0.8, t: 0, sahip: c, m, lm };
     m.position.set(b.x, b.y, b.z); scene.add(m); G.bombalar.push(b);
     if (sesli) ses.ton(260, 0.12, 'square', 0.06, 180);
   } else if (tur === 'roket') {
@@ -2017,8 +2086,9 @@ function silahAt(c, tur) {
     const matY = yagMat.clone();
     const ym = new THREE.Mesh(yagGeo, matY);
     const tx = c.x - fx * 3.8, tz = c.z - fz * 3.8;
-    ym.position.set(tx, 0.055, tz); ym.rotation.y = Math.random() * TAU; scene.add(ym);
-    G.tuzaklar.push({ tur: 'yag', x: tx, z: tz, r: 3.1, r0: 3.1, sx0: 1, sz0: 1, kur: 0.45, t: 0, omur: 18, sahip: c, m: ym, mat: matY });
+    const sx0 = 0.92 + Math.random() * 0.24, sz0 = 0.86 + Math.random() * 0.26;
+    ym.position.set(tx, 0.055, tz); ym.rotation.y = Math.random() * TAU; ym.scale.set(sx0, 1, sz0); scene.add(ym);
+    G.tuzaklar.push({ tur: 'yag', x: tx, z: tz, r: 3.1, r0: 3.1, sx0, sz0, kur: 0.45, t: 0, omur: 18, sahip: c, m: ym, mat: matY });
     bildir(c, 'Yere yağ bırakıldı!', '#9b7dff');
     if (sesli) ses.ton(220, 0.22, 'sine', 0.09, 95);
   } else if (tur === 'duvar') {
@@ -2040,7 +2110,7 @@ function silahAt(c, tur) {
   return true;
 }
 
-const YUMURTA_MENZIL = 45, PUSKUR_MENZIL = 14, PUSKUR_ACI = 0.5, PUSKUR_SURE = 4, PUSKUR_HASAR = 2, TUFEK_SURE = 6;
+const YUMURTA_MENZIL = 45, PUSKUR_MENZIL = 17.5, PUSKUR_ACI = 0.5, PUSKUR_SURE = 4, PUSKUR_HASAR = 2, TUFEK_SURE = 6;
 // Aracın burnundan başlayan dar bir koninin içindeki en yakın aracı bulur
 function koniHedef(c, menzil, aci, geri) {
   const yon = geri ? c.ang + Math.PI : c.ang;
@@ -2679,8 +2749,8 @@ function adim(dt) {
   for (let i = G.bombalar.length - 1; i >= 0; i--) {
     const b = G.bombalar[i]; b.t += dt; b.kur -= dt;
     b.vy -= 20 * dt; b.y += b.vy * dt; b.x += b.vx * dt; b.z += b.vz * dt; b.vx *= Math.exp(-3 * dt); b.vz *= Math.exp(-3 * dt);
-    if (b.y < 0.45) { b.y = 0.45; b.vy = Math.abs(b.vy) > 2 ? -b.vy * 0.35 : 0; }
-    b.m.position.set(b.x, b.y, b.z); b.m.rotation.y += dt * 1.5;
+    if (b.y < 0.12) { b.y = 0.12; b.vy = Math.abs(b.vy) > 2 ? -b.vy * 0.22 : 0; }
+    b.m.position.set(b.x, b.y, b.z); if (b.y > 0.13) b.m.rotation.y += dt * 2;
     const yan = Math.floor(b.t * (b.kur > 0 ? 3 : 6)) % 2; b.lm.color.setHex(yan ? 0x400808 : 0xff2a2a);
     let sil = b.t > 40;
     if (b.kur <= 0) for (const c of G.araclar) if (!sil && !c.elendi && (c.x - b.x) ** 2 + (c.z - b.z) ** 2 < 2.4 * 2.4) { vur(c, 'bomba', b.sahip === c ? null : b.sahip); sil = true; }
@@ -2842,11 +2912,11 @@ function adim(dt) {
     c.puskurT -= dt; c.puskurTik -= dt;
     const alev = c.puskurTur === 'alev', yon = alev ? c.ang : c.ang + Math.PI, fx = Math.cos(yon), fz = Math.sin(yon), L = c.m.T.L / 2 + 0.25, nx = c.x + fx * L, nz = c.z + fz * L;
     for (let i = 0; i < 5; i++) {
-      const a = yon + (Math.random() - 0.5) * PUSKUR_ACI * 1.6, v = 20 + Math.random() * 10, vx = c.vx + Math.cos(a) * v, vz = c.vz + Math.sin(a) * v;
-      if (alev) ates.ekle(nx, 0.55, nz, vx, 0.25 + Math.random() * 0.9, vz, 0.4 + Math.random() * 0.14, 0.42, 2.1, 1, 0.38 + Math.random() * 0.35, 0.08);
-      else ates.ekle(nx, 0.65, nz, vx, 0.25 + Math.random() * 0.8, vz, 0.4 + Math.random() * 0.15, 0.3, 1.5, 0.5, 0.82, 1);
+      const a = yon + (Math.random() - 0.5) * PUSKUR_ACI * 1.5, v = 24 + Math.random() * 12, vx = c.vx + Math.cos(a) * v, vz = c.vz + Math.sin(a) * v;
+      if (alev) ates.ekle(nx, 0.55, nz, vx, 0.25 + Math.random() * 0.9, vz, 0.48 + Math.random() * 0.16, 0.42, 2.2, 1, 0.38 + Math.random() * 0.35, 0.08);
+      else ates.ekle(nx, 0.65, nz, vx, 0.25 + Math.random() * 0.8, vz, 0.48 + Math.random() * 0.16, 0.32, 1.65, 0.5, 0.82, 1);
     }
-    if (Math.random() < (alev ? 0.35 : 0.3)) { const v = 16 + Math.random() * 6; duman.ekle(nx + fx * 4, 0.85, nz + fz * 4, c.vx + fx * v, 0.6, c.vz + fz * v, 0.55, 0.7, alev ? 2.2 : 1.8, alev ? 0.25 : 0.8, alev ? 0.22 : 0.9, alev ? 0.2 : 1, alev ? 0.32 : 0.14); }
+    if (Math.random() < (alev ? 0.35 : 0.3)) { const v = 20 + Math.random() * 8; duman.ekle(nx + fx * 5, 0.85, nz + fz * 5, c.vx + fx * v, 0.6, c.vz + fz * v, 0.65, 0.7, alev ? 2.2 : 1.8, alev ? 0.25 : 0.8, alev ? 0.22 : 0.9, alev ? 0.2 : 1, alev ? 0.32 : 0.14); }
     if (c.puskurTik <= 0) {
       c.puskurTik += 0.5;
       for (const o of G.araclar) {
@@ -2971,21 +3041,23 @@ function kameraGuncelle(dt) {
   const v = Math.hypot(p.vx, p.vz);
   if (kam.ilk) kam.a = p.ang;
   else kam.a += wrapA(p.ang - kam.a) * (1 - Math.exp(-6.5 * dt));
-  // Araca yakın ama hafif daha yüksek ve öne eğimli takip açısı (ön görüşü kapatmaz)
-  const mesafe = 7.2 + clamp(v / MAXV, 0, 1.3) * 1.0;
-  const yukseklik = 4.45 + clamp(v / MAXV, 0, 1.3) * 0.25;
+  // İki arkadan takip kamera açısı: 0 = Yakın, 1 = Uzak
+  const uzak = kayit.kamera === 1;
+  const mesafe = (uzak ? 11.4 : 7.2) + clamp(v / MAXV, 0, 1.3) * (uzak ? 1.4 : 1.0);
+  const yukseklik = (uzak ? 6.2 : 4.45) + clamp(v / MAXV, 0, 1.3) * (uzak ? 0.35 : 0.25);
   const cx = p.rx - Math.cos(kam.a) * mesafe;
   const cy = yukseklik + p.ry * 0.45;
   const cz = p.rz - Math.sin(kam.a) * mesafe;
-  const hx = p.rx + Math.cos(p.ang) * 8.5;
-  const hz = p.rz + Math.sin(p.ang) * 8.5;
+  const ileriBak = uzak ? 9.5 : 8.5;
+  const hx = p.rx + Math.cos(p.ang) * ileriBak;
+  const hz = p.rz + Math.sin(p.ang) * ileriBak;
   const k = kam.ilk ? 1 : 1 - Math.exp(-9 * dt), kh = kam.ilk ? 1 : 1 - Math.exp(-10 * dt);
   kam.hx += (hx - kam.hx) * kh; kam.hz += (hz - kam.hz) * kh;
   kam.x += (cx - kam.x) * k; kam.y += (cy - kam.y) * k; kam.z += (cz - kam.z) * k;
   if (kam.ilk) kam.ilk = false;
   const sx = (Math.random() - 0.5) * G.sarsinti, sz = (Math.random() - 0.5) * G.sarsinti;
   kamera.position.set(kam.x + sx, kam.y + sz * 0.4, kam.z + sz);
-  kamera.lookAt(kam.hx + sx, 1.15 + p.ry * 0.3, kam.hz + sz);
+  kamera.lookAt(kam.hx + sx, (uzak ? 1.25 : 1.15) + p.ry * 0.3, kam.hz + sz);
   // dinamik FOV: hız arttıkça görüş açısı hafif genişler
   const tabanFov = 58;
   const hedefFov = tabanFov + clamp((v - 18) / (MAXV - 14), 0, 1.2) * 10;
@@ -3197,8 +3269,8 @@ function sonucGoster() {
   G.durum = 'bitti'; ekran('bitis');
 }
 function ekran(ad) {
-  for (const e of ['giris', 'duraklat', 'bitis', 'ayarlar', 'garaj']) $(e).classList.toggle('acik', e === ad);
-  document.body.classList.toggle('menude', ['giris', 'ayarlar', 'garaj'].includes(ad));
+  for (const e of ['giris', 'duraklat', 'bitis', 'ayarlar', 'garaj', 'cikisEkran']) $(e).classList.toggle('acik', e === ad);
+  document.body.classList.toggle('menude', ['giris', 'ayarlar', 'garaj', 'cikisEkran'].includes(ad));
   if (ad === 'giris') $('puanAna').textContent = '★ ' + kayit.puan + ' puan';
 }
 function anaEkran() { garajKapat(true); yeniYaris(); G.durum = 'giris'; ekran('giris'); }
@@ -3288,6 +3360,19 @@ $('ayarBtn').addEventListener('click', () => { ses.baslat(); ayarYaz(); ekran('a
 $('ayarKapat').addEventListener('click', () => ekran('giris'));
 $('anaBtn1').addEventListener('click', anaEkran);
 $('anaBtn2').addEventListener('click', anaEkran);
+function oyundanCik() {
+  try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
+  try { if (ses && ses.ctx && ses.ctx.state === 'running') ses.ctx.suspend(); } catch (e) {}
+  if (G) G.durum = 'durdu';
+  ekran('cikisEkran');
+  try { if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) window.close(); } catch (e) {}
+}
+$('cikisBtn').addEventListener('click', oyundanCik);
+$('cikisBtn2').addEventListener('click', oyundanCik);
+$('tekrarAcBtn').addEventListener('click', () => {
+  try { if (ses && ses.ctx && ses.ctx.state === 'suspended') ses.ctx.resume(); } catch (e) {}
+  anaEkran();
+});
 function tamEkranYatay() {
   try {
     const el = document.documentElement;
@@ -3325,7 +3410,7 @@ document.querySelectorAll('#denemePanel button').forEach(b => b.addEventListener
   e.preventDefault(); ses.baslat();
   if (!G || G.mod !== 'deneme' || G.durum !== 'yaris') return;
   const p = oyuncu(), s = b.dataset.d;
-  if (s === 'nitro') { p.nitro = 100; bildir(p, 'Nitro %100 doldu!', '#38e8ff'); return; }
+  if (s === 'nitro') { p.nitro = 100; bildir(p, 'Nitro %100 doldu!', '#38e8ff'); silahGuncelle(); return; }
   if (s === 'rulet') {
     const havuz = ESYA.filter(x => x !== 'degis');
     ruletBaslat(p, havuz[Math.floor(Math.random() * havuz.length)]);
@@ -3336,8 +3421,10 @@ document.querySelectorAll('#denemePanel button').forEach(b => b.addEventListener
   if (s === 'tokmak') p.adet.tokmak = 3;
   silahAt(p, s);
 }));
-function kameraDegis() {}
-function kameraYaz() {}
+function kameraYaz() { $('kameraBtn').textContent = kayit.kamera === 1 ? '📷 Uzak' : '📷 Yakın'; }
+function kameraDegis() { kayit.kamera = kayit.kamera === 1 ? 0 : 1; kaydet(); kameraYaz(); }
+$('kameraBtn').addEventListener('click', () => { ses.baslat(); kameraDegis(); });
+kameraYaz();
 function dirModYaz(mod) {
   document.body.classList.toggle('okMod', mod === 'ok');
   document.body.classList.toggle('jiroMod', mod === 'jiro');
