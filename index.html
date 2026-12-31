@@ -80,14 +80,14 @@ body.hayattaMod #nitroBar,body.hayattaMod #nitroEtiket,body.hayattaMod #nitroBtn
 #ucanKatman{inset:0;overflow:hidden}
 .ucan{position:absolute;transform:translate(-50%,-50%);font-size:16px;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.5);white-space:nowrap;will-change:transform,opacity}
 .kontrol{position:fixed;touch-action:none}
-#direksiyon{left:16px;bottom:16px;width:150px;height:150px;cursor:grab}
-#okTuslar{left:16px;bottom:16px;display:none;gap:12px}
+#direksiyon{left:16px;bottom:16px;width:150px;height:150px;cursor:grab;transform:scale(var(--kb,1));transform-origin:left bottom}
+#okTuslar{left:16px;bottom:16px;display:none;gap:12px;transform:scale(var(--kb,1));transform-origin:left bottom}
 #okTuslar button{width:92px;height:108px;border-radius:18px;border:2px solid rgba(255,255,255,.55);background:rgba(8,12,22,.55);color:#fff;font-size:38px;cursor:pointer;touch-action:none}
 #okTuslar button.basili{background:rgba(255,210,63,.55)}
 body.okMod #okTuslar{display:flex}body.okMod #direksiyon{display:none}
 body.jiroMod #direksiyon,body.jiroMod #okTuslar{display:none}
 #kameraBtn{left:60px;top:112px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(8,12,22,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:0 12px;cursor:pointer}
-#harita{left:16px;bottom:180px;width:150px;height:150px;border-radius:14px;background:rgba(8,12,22,.5)}
+#harita{left:16px;bottom:calc(180px * var(--kb,1));width:150px;height:150px;border-radius:14px;background:rgba(8,12,22,.5)}
 #pedallar{right:16px;bottom:16px;display:flex;gap:10px;align-items:flex-end}
 .pedal{width:64px;border-radius:12px;border:2px solid rgba(255,255,255,.55);background:rgba(8,12,22,.55);color:#fff;font:inherit;font-weight:800;font-size:12px;cursor:pointer}
 .pedal.basili{background:rgba(255,210,63,.55)}
@@ -177,7 +177,7 @@ details.bilgi[open] summary{margin-bottom:8px}
   #direksiyon{left:var(--sl);bottom:var(--sb);width:116px;height:116px}
   #okTuslar{left:var(--sl);bottom:var(--sb);gap:10px}
   #okTuslar button{width:80px;height:92px;font-size:34px;border-radius:16px}
-  #harita{left:var(--sl);bottom:calc(var(--sb) + 124px);width:84px;height:84px;border-radius:11px}
+  #harita{left:var(--sl);bottom:calc(var(--sb) + 124px * var(--kb,1));width:84px;height:84px;border-radius:11px}
   #pedallar{right:var(--sr);bottom:var(--sb);gap:8px}
   .pedal{width:56px;font-size:11px;border-radius:11px}
   #gaz{width:62px;height:94px}#fren{height:70px}
@@ -192,6 +192,8 @@ details.bilgi[open] summary{margin-bottom:8px}
   #ruletKutu{top:18%;padding:7px 14px;gap:10px}#ruletIkon{width:36px;height:36px}#ruletIkon svg{width:26px;height:26px}#ruletAd{font-size:15px;min-width:100px}
   #mesaj{font-size:46px}#bildirim{font-size:15px;top:54%}#tehditUyari{top:18%;font-size:13px;padding:4px 12px}
   #garajPanel{width:290px;padding:10px 12px;gap:8px}
+  #ayarlar .satir,#duraklat .sesSatir{padding:7px 12px;margin:3px 0;font-size:12px;border-radius:10px}
+  .sesSlider input[type=range]{width:125px}
   h1{font-size:34px}h2{font-size:22px}.b{padding:9px 18px;font-size:15px;margin:4px}
 }
 #yatayUyari{position:fixed;inset:0;z-index:9999;background:rgba(8,12,22,.96);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
@@ -312,6 +314,8 @@ details.bilgi[open] summary{margin-bottom:8px}
 <div class="ekran" id="ayarlar">
   <h2>Ayarlar</h2>
   <div class="satir"><span>Sürüş kontrolü</span><div class="secim" data-ayar="kontrol"><button data-v="direksiyon">Direksiyon</button><button data-v="ok">Ok tuşları</button><button data-v="jiro">Jiroskop</button></div></div>
+  <div class="satir"><span>Kontrol boyutu</span><div class="sesSlider"><input type="range" min="70" max="140" value="100" data-ayar-slider="kontrolBoyut"><b>100%</b></div></div>
+  <div class="satir"><span>Hassasiyet</span><div class="sesSlider"><input type="range" min="50" max="150" value="100" data-ayar-slider="hassasiyet"><b>100%</b></div></div>
   <div class="satir"><span>Oyun sesi</span><div class="sesSlider"><input type="range" min="0" max="100" value="75" data-vol="sfx"><b>75%</b></div></div>
   <div class="satir"><span>Müzik sesi</span><div class="sesSlider"><input type="range" min="0" max="100" value="45" data-vol="muzik"><b>45%</b></div></div>
   <button class="b" id="ayarKapat">Tamam</button>
@@ -321,12 +325,18 @@ details.bilgi[open] summary{margin-bottom:8px}
 
 <div class="ekran" id="duraklat">
   <h2>Duraklatıldı</h2>
+  <div class="sesSatir"><span>🎮 Kontrol boyutu</span><div class="sesSlider"><input type="range" min="70" max="140" value="100" data-ayar-slider="kontrolBoyut"><b>100%</b></div></div>
+  <div class="sesSatir"><span>🎯 Hassasiyet</span><div class="sesSlider"><input type="range" min="50" max="150" value="100" data-ayar-slider="hassasiyet"><b>100%</b></div></div>
   <div class="sesSatir"><span>🔊 Oyun sesi</span><div class="sesSlider"><input type="range" min="0" max="100" value="75" data-vol="sfx"><b>75%</b></div></div>
   <div class="sesSatir"><span>🎵 Müzik sesi</span><div class="sesSlider"><input type="range" min="0" max="100" value="45" data-vol="muzik"><b>45%</b></div></div>
-  <button class="b" id="devamBtn">Devam</button>
-  <button class="b gri" id="yenidenBtn">Yeniden başla</button>
-  <button class="b gri" id="anaBtn1">Ana ekran</button>
-  <button class="b gri" id="cikisBtn2" style="background:#5c2024;color:#ffd4d4">Oyundan çık</button>
+  <div>
+    <button class="b" id="devamBtn">Devam</button>
+    <button class="b gri" id="yenidenBtn">Yeniden başla</button>
+  </div>
+  <div>
+    <button class="b gri" id="anaBtn1">Ana ekran</button>
+    <button class="b gri" id="cikisBtn2" style="background:#5c2024;color:#ffd4d4">Oyundan çık</button>
+  </div>
 </div>
 
 <div class="ekran" id="cikisEkran">
@@ -351,8 +361,8 @@ const TAU = Math.PI * 2, TUR = 3, W = 14;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 // ---------- Kayıt (puan, garaj, ayarlar tarayıcıda saklanır) ----------
 const KAYIT_ANAHTAR = 'pistAvcilariKayit';
-const kayit = { puan: 0, arac: 0, sahip: [0], yukselt: {}, gorunum: {}, ses: true, sfxVol: 0.75, muzikVol: 0.45, kontrol: 'direksiyon', kamera: 0 };
-try { const k = JSON.parse(localStorage.getItem(KAYIT_ANAHTAR) || 'null'); if (k) { Object.assign(kayit, k); if (k.sfxVol === undefined) kayit.sfxVol = k.ses === false ? 0 : 0.75; if (k.muzikVol === undefined) kayit.muzikVol = k.ses === false ? 0 : 0.45; } else if (localStorage.getItem('pistAvcilariKontrol') === 'ok') kayit.kontrol = 'ok'; } catch (e) {}
+const kayit = { puan: 0, arac: 0, sahip: [0], yukselt: {}, gorunum: {}, ses: true, sfxVol: 0.75, muzikVol: 0.45, kontrol: 'direksiyon', kamera: 0, kontrolBoyut: 1, hassasiyet: 1 };
+try { const k = JSON.parse(localStorage.getItem(KAYIT_ANAHTAR) || 'null'); if (k) { Object.assign(kayit, k); if (k.sfxVol === undefined) kayit.sfxVol = k.ses === false ? 0 : 0.75; if (k.muzikVol === undefined) kayit.muzikVol = k.ses === false ? 0 : 0.45; if (!k.kontrolBoyut) kayit.kontrolBoyut = 1; if (!k.hassasiyet) kayit.hassasiyet = 1; } else if (localStorage.getItem('pistAvcilariKontrol') === 'ok') kayit.kontrol = 'ok'; } catch (e) {}
 function kaydet() { try { localStorage.setItem(KAYIT_ANAHTAR, JSON.stringify(kayit)); } catch (e) {} }
 const wrapA = a => { while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return a; };
 function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
@@ -3001,12 +3011,14 @@ addEventListener('deviceorientation', e => {
   let egim = aci === 270 || aci === -90 ? -(e.beta || 0) : (e.beta || 0);
   if (Math.abs(egim) < 2.5) egim = 0;
   else egim -= Math.sign(egim) * 2.5;
-  jiroDir = clamp(egim / 24, -1, 1);
+  const hass = clamp(kayit.hassasiyet || 1, 0.5, 1.5);
+  jiroDir = clamp(egim / (24 / hass), -1, 1);
 }, true);
 const girdi = {
   direksiyon(dt) {
     let hedef = 0; if (tuslar.ArrowLeft || tuslar.KeyA || okSol) hedef -= 1; if (tuslar.ArrowRight || tuslar.KeyD || okSag) hedef += 1;
-    klavyeDir += clamp(hedef - klavyeDir, -5 * dt, 5 * dt);
+    const hass = clamp(kayit.hassasiyet || 1, 0.5, 1.5);
+    klavyeDir += clamp(hedef - klavyeDir, -5 * hass * dt, 5 * hass * dt);
     if (!tekerTutuluyor) { tekerHedef = 0; tekerAci += -tekerAci * Math.min(1, 10 * dt); }
     else tekerAci += (tekerHedef - tekerAci) * (1 - Math.exp(-20 * dt));
     // Küçük ölü bölge (4°) + yumuşak kademeli eğri ile hassas direksiyon kontrolü
@@ -3296,12 +3308,22 @@ function ayarYaz() {
     inp.value = String(v);
     if (inp.nextElementSibling) inp.nextElementSibling.textContent = v + '%';
   });
+  document.querySelectorAll('input[data-ayar-slider]').forEach(inp => {
+    const k = inp.dataset.ayarSlider, v = Math.round((kayit[k] || 1) * 100);
+    inp.value = String(v);
+    if (inp.nextElementSibling) inp.nextElementSibling.textContent = v + '%';
+  });
+  document.documentElement.style.setProperty('--kb', String(clamp(kayit.kontrolBoyut || 1, 0.7, 1.4)));
   dirModYaz(kayit.kontrol); ses.sesGuncelle();
 }
 document.querySelectorAll('#ayarlar .secim button').forEach(b => b.addEventListener('click', () => {
   kayit.kontrol = b.dataset.v;
   if (kayit.kontrol === 'jiro') jiroIzin();
   kaydet(); ayarYaz(); ses.baslat();
+}));
+document.querySelectorAll('input[data-ayar-slider]').forEach(inp => inp.addEventListener('input', () => {
+  kayit[inp.dataset.ayarSlider] = Number(inp.value) / 100;
+  kaydet(); ayarYaz();
 }));
 document.querySelectorAll('input[data-vol]').forEach(inp => inp.addEventListener('input', () => {
   const v = Number(inp.value) / 100;
@@ -3481,13 +3503,14 @@ for (const [id, ayarla] of [['gaz', v => pedalGaz = v], ['fren', v => pedalFren 
     if (!tekerTutuluyor) return;
     const r = d.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     const mes = Math.hypot(e.clientX - cx, e.clientY - cy), yeniAci = aci(e);
+    const hass = clamp(kayit.hassasiyet || 1, 0.5, 1.5);
     if (mes >= 18) {
       let f = yeniAci - sonAci;
       while (f > 180) f -= 360;
       while (f < -180) f += 360;
-      tekerHedef = clamp(tekerHedef + clamp(f, -32, 32) * 0.82, -110, 110);
+      tekerHedef = clamp(tekerHedef + clamp(f, -32, 32) * 0.82 * hass, -110, 110);
     } else {
-      tekerHedef = clamp(tekerHedef + (e.clientX - sonX) * 1.35, -110, 110);
+      tekerHedef = clamp(tekerHedef + (e.clientX - sonX) * 1.35 * hass, -110, 110);
     }
     sonAci = yeniAci; sonX = e.clientX;
   });
