@@ -80,19 +80,39 @@ body.hayattaMod #nitroBar,body.hayattaMod #nitroEtiket,body.hayattaMod #nitroBtn
 #ucanKatman{inset:0;overflow:hidden}
 .ucan{position:absolute;transform:translate(-50%,-50%);font-size:16px;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.5);white-space:nowrap;will-change:transform,opacity}
 .kontrol{position:fixed;touch-action:none}
-#direksiyon{left:16px;bottom:16px;width:150px;height:150px;cursor:grab;transform:scale(var(--kb,1));transform-origin:left bottom}
-#okTuslar{left:16px;bottom:16px;display:none;gap:12px;transform:scale(var(--kb,1));transform-origin:left bottom}
+#direksiyon{left:16px;bottom:16px;width:150px;height:150px;cursor:grab;transform-origin:center center}
+#okTuslar{left:16px;bottom:16px;display:none;gap:12px;transform-origin:center center}
 #okTuslar button{width:92px;height:108px;border-radius:18px;border:2px solid rgba(255,255,255,.55);background:rgba(8,12,22,.55);color:#fff;font-size:38px;cursor:pointer;touch-action:none}
 #okTuslar button.basili{background:rgba(255,210,63,.55)}
 body.okMod #okTuslar{display:flex}body.okMod #direksiyon{display:none}
 body.jiroMod #direksiyon,body.jiroMod #okTuslar{display:none}
 #kameraBtn{left:60px;top:112px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(8,12,22,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:0 12px;cursor:pointer}
-#harita{left:16px;bottom:calc(180px * var(--kb,1));width:150px;height:150px;border-radius:14px;background:rgba(8,12,22,.5)}
-#pedallar{right:16px;bottom:16px;display:flex;gap:10px;align-items:flex-end}
-.pedal{width:64px;border-radius:12px;border:2px solid rgba(255,255,255,.55);background:rgba(8,12,22,.55);color:#fff;font:inherit;font-weight:800;font-size:12px;cursor:pointer}
+#harita{left:16px;bottom:180px;width:150px;height:150px;border-radius:14px;background:rgba(8,12,22,.5)}
+.pedal{position:fixed;touch-action:none;width:64px;border-radius:12px;border:2px solid rgba(255,255,255,.55);background:rgba(8,12,22,.55);color:#fff;font:inherit;font-weight:800;font-size:12px;cursor:pointer}
 .pedal.basili{background:rgba(255,210,63,.55)}
-#gaz{height:118px}
-#fren{height:82px}
+#gaz{right:16px;bottom:16px;height:118px}
+#fren{right:90px;bottom:16px;height:82px}
+/* Yerleşim (HUD Düzenleyici) Modu */
+body.yerlesimMod .hud,body.yerlesimMod .kontrol{display:flex!important}
+body.yerlesimMod #harita,body.yerlesimMod #hizgost{display:block!important}
+body.yerlesimMod #direksiyon{display:block!important}
+body.yerlesimMod #okTuslar{display:flex!important}
+body.yerlesimMod #silahlar #nitroBtn{display:flex!important}
+body.yerlesimMod #silahlar .silah[data-s="kalkan"]{display:flex!important}
+body.yerlesimMod #bilgi,body.yerlesimMod #canKutu,body.yerlesimMod #ortaSayac,body.yerlesimMod #denemePanel,body.yerlesimMod #ruletKutu,body.yerlesimMod #tehditUyari,body.yerlesimMod #mesaj,body.yerlesimMod #bildirim,body.yerlesimMod #hizCizgi,body.yerlesimMod #ekranEfekt,body.yerlesimMod #ucanKatman{display:none!important}
+.yer-oge{transition:outline-color .15s}
+body.yerlesimMod .yer-oge{outline:2px dashed rgba(255,210,63,.85);outline-offset:3px;cursor:grab!important;pointer-events:auto!important;z-index:60}
+body.yerlesimMod .yer-oge *{pointer-events:none!important}
+body.yerlesimMod .yer-oge.yer-sec{outline:3px solid #ffd23f;box-shadow:0 0 0 4px rgba(255,210,63,.28)!important;z-index:70}
+#yerlesimBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:100;display:none;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px;background:rgba(10,16,30,.92);border:1.5px solid #ffd23f;border-radius:14px;padding:7px 12px;box-shadow:0 10px 30px rgba(0,0,0,.55);max-width:94vw}
+body.yerlesimMod #yerlesimBar{display:flex}
+#yerlesimAd{font-size:12px;font-weight:900;color:#ffd23f;min-width:86px;text-align:center}
+#yerlesimBar input[type=range]{width:110px;accent-color:#ffd23f}
+#yerlesimBar b{font-size:12px;min-width:36px;color:#fff}
+#yerlesimBar button{border:0;border-radius:9px;padding:6px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+#yerKaydet{background:#ffd23f;color:#14171f}
+#yerSifirla{background:#2c3850;color:#fff}
+.ayarGrup{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#93c5fd;width:min(420px,92vw);text-align:left;margin:6px 0 0 4px}
 #silahlar{left:50%;bottom:var(--sb);right:auto;top:auto;transform:translateX(-50%);display:flex;flex-direction:row;align-items:center;gap:10px}
 .silah{position:relative;width:70px;height:70px;animation:gel .3s ease-out;border-radius:16px;border:2px solid rgba(255,255,255,.5);background:rgba(8,12,22,.62);color:#fff;font:inherit;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;padding:0}
 .silah svg{width:30px;height:30px}
@@ -177,10 +197,9 @@ details.bilgi[open] summary{margin-bottom:8px}
   #direksiyon{left:var(--sl);bottom:var(--sb);width:116px;height:116px}
   #okTuslar{left:var(--sl);bottom:var(--sb);gap:10px}
   #okTuslar button{width:80px;height:92px;font-size:34px;border-radius:16px}
-  #harita{left:var(--sl);bottom:calc(var(--sb) + 124px * var(--kb,1));width:84px;height:84px;border-radius:11px}
-  #pedallar{right:var(--sr);bottom:var(--sb);gap:8px}
+  #harita{left:var(--sl);bottom:calc(var(--sb) + 124px);width:84px;height:84px;border-radius:11px}
   .pedal{width:56px;font-size:11px;border-radius:11px}
-  #gaz{width:62px;height:94px}#fren{height:70px}
+  #gaz{right:var(--sr);bottom:var(--sb);width:62px;height:94px}#fren{right:calc(var(--sr) + 70px);bottom:var(--sb);height:70px}
   #silahlar{left:50%;bottom:var(--sb);right:auto;top:auto;transform:translateX(-50%);flex-direction:row;align-items:center;gap:8px}
   #nitroBtn{width:58px;height:58px;border-radius:14px;font-size:10px}
   .silah{width:58px;height:58px;border-radius:14px;font-size:9px;gap:0}
@@ -282,9 +301,14 @@ details.bilgi[open] summary{margin-bottom:8px}
   <button class="silah" data-s="testere"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="#cfd6e0" stroke="#475569" stroke-width="2"/><path d="M20 3 L23 8 L28 5 L28 11 L35 11 L32 16 L37 20 L32 24 L35 29 L28 29 L28 35 L23 32 L20 37 L17 32 L12 35 L12 29 L5 29 L8 24 L3 20 L8 16 L5 11 L12 11 L12 5 L17 8 Z" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/><circle cx="20" cy="20" r="5" fill="#ef4444"/><circle cx="20" cy="20" r="2" fill="#1e293b"/></svg>Testere<span class="tus">R</span><span class="adet">0</span></button>
   <button class="silah" data-s="tokmak"><svg viewBox="0 0 40 40"><g transform="rotate(-35 20 20)"><rect x="17" y="14" width="6" height="22" rx="2" fill="#c28547" stroke="#6b3e1b" stroke-width="1.5"/><rect x="8" y="5" width="24" height="12" rx="3" fill="#9c5c27" stroke="#542e12" stroke-width="1.8"/><rect x="10" y="5" width="3" height="12" fill="#64748b"/><rect x="27" y="5" width="3" height="12" fill="#64748b"/></g></svg>Tokmak<span class="tus">Y</span><span class="adet">0</span></button>
 </div>
-<div class="kontrol" id="pedallar">
-  <button class="pedal" id="fren">FREN<br>↓</button>
-  <button class="pedal" id="gaz">GAZ<br>↑</button>
+<button class="kontrol pedal" id="fren">FREN<br>↓</button>
+<button class="kontrol pedal" id="gaz">GAZ<br>↑</button>
+<div id="yerlesimBar">
+  <span id="yerlesimAd">Tuşa dokun</span>
+  <input type="range" id="yerBoyut" min="60" max="160" value="100">
+  <b id="yerBoyutYazi">100%</b>
+  <button id="yerSifirla">↺ Sıfırla</button>
+  <button id="yerKaydet">✓ Kaydet</button>
 </div>
 
 <div class="ekran acik" id="giris">
@@ -314,8 +338,12 @@ details.bilgi[open] summary{margin-bottom:8px}
 <div class="ekran" id="ayarlar">
   <h2>Ayarlar</h2>
   <div class="satir"><span>Sürüş kontrolü</span><div class="secim" data-ayar="kontrol"><button data-v="direksiyon">Direksiyon</button><button data-v="ok">Ok tuşları</button><button data-v="jiro">Jiroskop</button></div></div>
-  <div class="satir"><span>Kontrol boyutu</span><div class="sesSlider"><input type="range" min="70" max="140" value="100" data-ayar-slider="kontrolBoyut"><b>100%</b></div></div>
-  <div class="satir"><span>Hassasiyet</span><div class="sesSlider"><input type="range" min="50" max="150" value="100" data-ayar-slider="hassasiyet"><b>100%</b></div></div>
+  <div class="ayarGrup">Yerleşim</div>
+  <div class="satir"><span>Tuş konum & boyutları</span><button class="b" id="yerlesimBtn" style="margin:0;padding:8px 14px;font-size:13px">📐 Yerleşimi Düzenle</button></div>
+  <div class="ayarGrup">Direksiyon ve Gaz Hassasiyeti</div>
+  <div class="satir"><span>Direksiyon hassasiyeti</span><div class="sesSlider"><input type="range" min="50" max="150" value="100" data-ayar-slider="hassasiyet"><b>100%</b></div></div>
+  <div class="satir"><span>Gaz hassasiyeti</span><div class="sesSlider"><input type="range" min="50" max="150" value="100" data-ayar-slider="gazHassasiyet"><b>100%</b></div></div>
+  <div class="ayarGrup">Ses</div>
   <div class="satir"><span>Oyun sesi</span><div class="sesSlider"><input type="range" min="0" max="100" value="75" data-vol="sfx"><b>75%</b></div></div>
   <div class="satir"><span>Müzik sesi</span><div class="sesSlider"><input type="range" min="0" max="100" value="45" data-vol="muzik"><b>45%</b></div></div>
   <button class="b" id="ayarKapat">Tamam</button>
@@ -325,8 +353,9 @@ details.bilgi[open] summary{margin-bottom:8px}
 
 <div class="ekran" id="duraklat">
   <h2>Duraklatıldı</h2>
-  <div class="sesSatir"><span>🎮 Kontrol boyutu</span><div class="sesSlider"><input type="range" min="70" max="140" value="100" data-ayar-slider="kontrolBoyut"><b>100%</b></div></div>
-  <div class="sesSatir"><span>🎯 Hassasiyet</span><div class="sesSlider"><input type="range" min="50" max="150" value="100" data-ayar-slider="hassasiyet"><b>100%</b></div></div>
+  <div class="sesSatir"><span>📐 Tuş yerleşimi</span><button class="b" id="yerlesimBtn2" style="margin:0;padding:6px 12px;font-size:12px">Düzenle</button></div>
+  <div class="sesSatir"><span>🎯 Direksiyon hass.</span><div class="sesSlider"><input type="range" min="50" max="150" value="100" data-ayar-slider="hassasiyet"><b>100%</b></div></div>
+  <div class="sesSatir"><span>⚡ Gaz hassasiyeti</span><div class="sesSlider"><input type="range" min="50" max="150" value="100" data-ayar-slider="gazHassasiyet"><b>100%</b></div></div>
   <div class="sesSatir"><span>🔊 Oyun sesi</span><div class="sesSlider"><input type="range" min="0" max="100" value="75" data-vol="sfx"><b>75%</b></div></div>
   <div class="sesSatir"><span>🎵 Müzik sesi</span><div class="sesSlider"><input type="range" min="0" max="100" value="45" data-vol="muzik"><b>45%</b></div></div>
   <div>
@@ -361,8 +390,8 @@ const TAU = Math.PI * 2, TUR = 3, W = 14;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 // ---------- Kayıt (puan, garaj, ayarlar tarayıcıda saklanır) ----------
 const KAYIT_ANAHTAR = 'pistAvcilariKayit';
-const kayit = { puan: 0, arac: 0, sahip: [0], yukselt: {}, gorunum: {}, ses: true, sfxVol: 0.75, muzikVol: 0.45, kontrol: 'direksiyon', kamera: 0, kontrolBoyut: 1, hassasiyet: 1 };
-try { const k = JSON.parse(localStorage.getItem(KAYIT_ANAHTAR) || 'null'); if (k) { Object.assign(kayit, k); if (k.sfxVol === undefined) kayit.sfxVol = k.ses === false ? 0 : 0.75; if (k.muzikVol === undefined) kayit.muzikVol = k.ses === false ? 0 : 0.45; if (!k.kontrolBoyut) kayit.kontrolBoyut = 1; if (!k.hassasiyet) kayit.hassasiyet = 1; } else if (localStorage.getItem('pistAvcilariKontrol') === 'ok') kayit.kontrol = 'ok'; } catch (e) {}
+const kayit = { puan: 0, arac: 0, sahip: [0], yukselt: {}, gorunum: {}, ses: true, sfxVol: 0.75, muzikVol: 0.45, kontrol: 'direksiyon', kamera: 0, kontrolBoyut: 1, hassasiyet: 1, gazHassasiyet: 1, yerlesim: {} };
+try { const k = JSON.parse(localStorage.getItem(KAYIT_ANAHTAR) || 'null'); if (k) { Object.assign(kayit, k); if (k.sfxVol === undefined) kayit.sfxVol = k.ses === false ? 0 : 0.75; if (k.muzikVol === undefined) kayit.muzikVol = k.ses === false ? 0 : 0.45; if (!k.kontrolBoyut) kayit.kontrolBoyut = 1; if (!k.hassasiyet) kayit.hassasiyet = 1; if (!k.gazHassasiyet) kayit.gazHassasiyet = 1; if (!k.yerlesim || typeof k.yerlesim !== 'object') kayit.yerlesim = {}; } else if (localStorage.getItem('pistAvcilariKontrol') === 'ok') kayit.kontrol = 'ok'; } catch (e) {}
 function kaydet() { try { localStorage.setItem(KAYIT_ANAHTAR, JSON.stringify(kayit)); } catch (e) {} }
 const wrapA = a => { while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return a; };
 function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
@@ -1620,7 +1649,7 @@ function yeniYaris() {
       bitti: false, bitisT: 0, sira: k, direksiyon: 0, gaz: 0, fren: false, drift: false, nitro: 0, nitroAktif: false, boostT: 0, kutuBekle: 0, gorselDon: 0, don: 0, emp: 0, kalkan: 0, carpT: 0, takiliT: 0, tersT: 0,
       yetenek: yetenek[k] * (k ? (deneme ? 0.65 : 0.985 + Math.random() * 0.03) : 1), serit: [0, 0.35, -0.3, 0.5, -0.45, 0.15][k],
       envanter: hayatta ? ['tufek'] : [], can: 100, zirhKalkan: arenaMi ? 60 : 0, zirh: arenaMi ? { on: 40, arka: 35, sol: 35, sag: 35 } : { on: 0, arka: 0, sol: 0, sag: 0 }, ortaSure: 30, patlakT: 0, duvarT: 0, duvarSonX: null, duvarSonZ: null, testereT: 0, testereTik: 0, tokmakT: 0, tokmakVurdu: false, kalkanSure: 0, elendi: false, elenmeT: 0, takla: 0, aiT: 1.5 + Math.random() * 1.5, teker: 0,
-      egimP: 0, egimR: 0, bantK: 1, tavuk: 0, tufekT: 0, tufekAtis: 0, puskurT: 0, puskurTur: '', puskurTik: 0, yanT: 0, buzT: 0, adet: {}, ozel: k ? AI_OZ : tipOzellik(kayit.arac), vfOnce: 0, angOnce: pang, ox: px, oz: pz, oy: 0, oa: pang, rx: px, rz: pz, ry: 0, ra: pang, kalkanVurus: 0, izSol: null, izSag: null
+      egimP: 0, egimR: 0, bantK: 1, tavuk: 0, tufekT: 0, tufekAtis: 0, puskurT: 0, puskurTur: '', puskurTik: 0, yanT: 0, buzT: 0, buzYolT: 0, buzSonX: null, buzSonZ: null, buzKayT: 0, adet: {}, ozel: k ? AI_OZ : tipOzellik(kayit.arac), vfOnce: 0, angOnce: pang, ox: px, oz: pz, oy: 0, oa: pang, rx: px, rz: pz, ry: 0, ra: pang, kalkanVurus: 0, izSol: null, izSag: null
     });
   }
   for (const c of G.araclar) { c.ilerleme = c.tur * pist.L + c.s; c.m.g.visible = true; c.m.g.position.y = 0; c.m.kasa.rotation.set(0, 0, 0); }
@@ -2013,8 +2042,53 @@ const duvarT = doku(tuval(64, 128, (g, w, h) => {
   g.fillStyle = gr; g.fillRect(0, 0, w, h);
 }), 1, 1);
 duvarT.wrapS = duvarT.wrapT = THREE.ClampToEdgeWrapping;
-const duvarGeo = new THREE.PlaneGeometry(1, 1.55);
-const duvarMatSablon = new THREE.MeshBasicMaterial({ map: duvarT, transparent: true, opacity: 0.94, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false });
+const duvarGeo = new THREE.BoxGeometry(1, 1.75, 0.38);
+const duvarMatSablon = new THREE.MeshBasicMaterial({ map: duvarT, transparent: true, opacity: 0.94, blending: THREE.AdditiveBlending, depthWrite: false });
+// Zemini buz yapan parlak çatlaklı buz tabakası dokusu ve geometrisi
+const buzT = doku(tuval(256, 256, (g, w, h) => {
+  g.clearRect(0, 0, w, h);
+  const sekil = () => {
+    g.beginPath();
+    g.moveTo(54, 72);
+    g.bezierCurveTo(92, 26, 178, 28, 206, 76);
+    g.bezierCurveTo(234, 118, 224, 186, 182, 212);
+    g.bezierCurveTo(136, 236, 68, 224, 42, 178);
+    g.bezierCurveTo(18, 138, 26, 98, 54, 72);
+    g.closePath();
+  };
+  g.save(); sekil();
+  const gr = g.createRadialGradient(122, 118, 16, 128, 128, 110);
+  gr.addColorStop(0, 'rgba(220,248,255,0.90)');
+  gr.addColorStop(0.55, 'rgba(135,218,250,0.82)');
+  gr.addColorStop(0.88, 'rgba(92,190,242,0.68)');
+  gr.addColorStop(1, 'rgba(180,235,255,0.28)');
+  g.fillStyle = gr; g.fill();
+  g.lineWidth = 4; g.strokeStyle = 'rgba(235,252,255,0.75)'; g.stroke();
+  g.clip();
+  // Buz içi kristal çatlak çizgileri ve parlama
+  g.strokeStyle = 'rgba(255,255,255,0.62)'; g.lineWidth = 2;
+  for (const [x1, y1, x2, y2, x3, y3] of [
+    [60, 88, 124, 116, 194, 82], [124, 116, 146, 178, 186, 198],
+    [88, 186, 124, 116, 108, 56], [56, 148, 112, 146, 168, 134]
+  ]) {
+    g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineTo(x3, y3); g.stroke();
+  }
+  g.fillStyle = 'rgba(255,255,255,0.42)';
+  g.beginPath(); g.ellipse(98, 86, 38, 14, -0.45, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(220,248,255,0.26)';
+  g.beginPath(); g.ellipse(166, 152, 28, 12, 0.35, 0, TAU); g.fill();
+  g.restore();
+}), 1, 1);
+buzT.wrapS = buzT.wrapT = THREE.ClampToEdgeWrapping;
+const buzGeo = new THREE.PlaneGeometry(5.6, 5.6).rotateX(-Math.PI / 2);
+const buzMat = new THREE.MeshPhysicalMaterial({ map: buzT, transparent: true, opacity: 0.92, roughness: 0.05, metalness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+function buzBirak(c, tx, tz) {
+  const matB = buzMat.clone();
+  const bm = new THREE.Mesh(buzGeo, matB);
+  bm.position.set(tx, 0.06, tz); bm.rotation.y = -c.ang + (Math.random() - 0.5) * 0.5;
+  scene.add(bm);
+  G.tuzaklar.push({ tur: 'buz', x: tx, z: tz, r: 3.1, kur: 0.35, t: 0, omur: 5.0, sahip: c, m: bm, mat: matB });
+}
 const varMi = (c, e) => c.envanter.includes(e);
 
 function sesMesafe(x, z) { const p = oyuncu(); return Math.hypot(p.x - x, p.z - z); }
@@ -2061,10 +2135,18 @@ function silahAt(c, tur) {
   } else if (tur === 'tufek') {
     c.tufekT = TUFEK_SURE; c.tufekAtis = 0; bildir(c, 'Makineli tüfek ateşte!', '#ffd23f');
     if (sesli) ses.ton(200, 0.15, 'square', 0.06, 120);
-  } else if (tur === 'alev' || tur === 'buz') {
-    c.puskurT = PUSKUR_SURE; c.puskurTur = tur; c.puskurTik = 0.15;
-    bildir(c, tur === 'alev' ? 'Alev silahı açık!' : 'Buz silahı açık!', tur === 'alev' ? '#ff9b3a' : '#9fe4ff');
-    if (sesli) { if (tur === 'alev') ses.gurultu(0.6, 0.2, 900, 300); else ses.gurultu(0.6, 0.16, 6000, 2500, 'highpass'); }
+  } else if (tur === 'alev') {
+    c.puskurT = PUSKUR_SURE; c.puskurTur = 'alev'; c.puskurTik = 0.15;
+    bildir(c, 'Alev silahı açık!', '#ff9b3a');
+    if (sesli) ses.gurultu(0.6, 0.2, 900, 300);
+  } else if (tur === 'buz') {
+    c.buzYolT = 2.2;
+    const tx = c.x - fx * 3.6, tz = c.z - fz * 3.6;
+    c.buzSonX = tx; c.buzSonZ = tz;
+    buzBirak(c, tx, tz);
+    for (let i = 0; i < 16; i++) ates.ekle(tx + (Math.random() - 0.5) * 2.5, 0.25, tz + (Math.random() - 0.5) * 2.5, (Math.random() - 0.5) * 5, 1.2 + Math.random() * 2, (Math.random() - 0.5) * 5, 0.45, 0.4, 0.1, 0.72, 0.94, 1);
+    bildir(c, 'Arka zemin buzlandı! (5 sn)', '#9fe4ff');
+    if (sesli) ses.gurultu(0.45, 0.16, 5800, 2200, 'highpass');
   } else if (tur === 'tavuk') {
     const m = new THREE.Mesh(yumurtaGeo, yumurtaMat); m.castShadow = true;
     // yumurta ileri fırlatılır; önündeki 45 metre içinde bir araç varsa onu takip edip çarpar
@@ -2102,10 +2184,10 @@ function silahAt(c, tur) {
     bildir(c, 'Yere yağ bırakıldı!', '#9b7dff');
     if (sesli) ses.ton(220, 0.22, 'sine', 0.09, 95);
   } else if (tur === 'duvar') {
-    c.duvarT = 4.0;
+    c.duvarT = 4.8;
     const L = c.m.T.L / 2 + 0.45;
     c.duvarSonX = c.x - fx * L; c.duvarSonZ = c.z - fz * L;
-    bildir(c, 'Işık Duvarı aktif! (4 sn)', '#ff6b35');
+    bildir(c, 'Işık Duvarı aktif!', '#ff6b35');
     if (sesli) { ses.ton(320, 0.35, 'sawtooth', 0.08, 680); ses.ton(640, 0.35, 'sine', 0.08, 960); }
   } else if (tur === 'testere') {
     c.testereT = 8.0; c.testereTik = 0;
@@ -2401,7 +2483,12 @@ function aracAdim(c, dt) {
   }
   if (c.bitti) maxV *= 0.55;
   if (yolDisi) maxV *= 0.55;
-  if (c.buzT > 0) { maxV *= 0.6; c.buzT -= dt; if (Math.random() < 0.5) ates.ekle(c.x + (Math.random() - 0.5) * 3, 0.4 + Math.random() * 1.2, c.z + (Math.random() - 0.5) * 3, 0, 0.6, 0, 0.5, 0.35, 0.1, 0.6, 0.88, 1); }
+  if (c.buzT > 0) { maxV *= 0.85; c.buzT -= dt; if (Math.random() < 0.5) ates.ekle(c.x + (Math.random() - 0.5) * 3, 0.4 + Math.random() * 1.2, c.z + (Math.random() - 0.5) * 3, 0, 0.6, 0, 0.5, 0.35, 0.1, 0.6, 0.88, 1); }
+  const buzda = c.buzKayT > 0;
+  if (buzda) {
+    c.buzKayT = Math.max(0, c.buzKayT - dt);
+    if (Math.random() < 0.65) ates.ekle(c.x + (Math.random() - 0.5) * 2.2, 0.18, c.z + (Math.random() - 0.5) * 2.2, (Math.random() - 0.5) * 4, 0.8 + Math.random() * 1.2, (Math.random() - 0.5) * 4, 0.35, 0.28, 0.06, 0.78, 0.95, 1, -6);
+  }
   if (c.yanT > 0) { c.yanT -= dt; if (Math.random() < 0.8) ates.ekle(c.x + (Math.random() - 0.5) * 2.4, 0.9, c.z + (Math.random() - 0.5) * 2.4, c.vx * 0.6, 2.5 + Math.random() * 2, c.vz * 0.6, 0.45, 0.9, 0.2, 1, 0.45 + Math.random() * 0.25, 0.1); }
   if (c.tavuk > 0) { maxV *= 0.45; c.tavuk -= dt; if (c.tavuk <= 0) { c.tavuk = 0; tuyPatlat(c.x, c.z, 16); if (c.oyuncu) bildir(c, 'Yeniden araba oldun', '#fff'); } }
   if (c.patlakT > 0) { maxV *= 0.62; c.patlakT = Math.max(0, c.patlakT - dt); c.direksiyon = clamp(c.direksiyon + Math.sin(G.t * 14 + c.id) * 0.22, -1, 1); if (Math.random() < 0.45) ates.ekle(c.x, 0.22, c.z, (Math.random() - 0.5) * 4, 1.5, (Math.random() - 0.5) * 4, 0.22, 0.28, 0.05, 1, 0.85, 0.4, -10); }
@@ -2461,17 +2548,19 @@ function aracAdim(c, dt) {
     }
   }
   if (!kapali) {
-    const ivmeCarpan = (nitroYaniyor ? 1.85 : 1) * (c.boostT > 0 ? 1.9 : 1);
-    if (c.fren) vf = vf > 0.5 ? Math.max(0, vf - FREN * dt) : Math.max(-10, vf - 8 * dt);
+    const ivmeCarpan = (nitroYaniyor ? 1.85 : 1) * (c.boostT > 0 ? 1.9 : 1) * (buzda ? 0.62 : 1);
+    const frenGuc = buzda ? FREN * 0.28 : FREN;
+    if (c.fren) vf = vf > 0.5 ? Math.max(0, vf - frenGuc * dt) : Math.max(-10, vf - (buzda ? 3.5 : 8) * dt);
     else if (c.gaz > 0 && vf < maxV) vf = Math.min(maxV, vf + IVME * c.ozel.ivme * ivmeCarpan * c.gaz * (1 - Math.max(0, vf) / (maxV * 1.25)) * dt * 1.6);
-    else vf -= vf * 0.25 * dt;
+    else vf -= vf * (buzda ? 0.08 : 0.25) * dt;
   } else vf *= Math.exp(-(c.elendi ? 1.6 : c.don > 0 ? 2.2 : 0.8) * dt);
   if (vf > maxV) vf -= (vf - maxV) * 1.6 * dt;
   if (c.don <= 0 && !c.elendi) {
     const sf = clamp(vf / 12, -1, 1);
-    c.ang = wrapA(c.ang + c.direksiyon * DONUS * Math.sqrt(c.ozel.tutus) * (driftAktif ? 1.28 : c.fren ? 1.15 : 1) * sf * (1 - Math.min(0.35, Math.abs(vf) / 160)) * dt);
+    const buzDir = buzda ? (c.direksiyon * 0.58 + Math.sin(G.t * 6.5 + c.id) * 0.14) : c.direksiyon;
+    c.ang = wrapA(c.ang + buzDir * DONUS * Math.sqrt(c.ozel.tutus) * (driftAktif ? 1.28 : c.fren ? 1.15 : 1) * sf * (1 - Math.min(0.35, Math.abs(vf) / 160)) * dt);
   }
-  let tutus = 7.5 * c.ozel.tutus; if (driftAktif) tutus *= 0.42; else if (c.fren) tutus *= 0.7; if (yolDisi) tutus *= 0.8;
+  let tutus = 7.5 * c.ozel.tutus; if (buzda) tutus *= 0.14; else if (driftAktif) tutus *= 0.42; else if (c.fren) tutus *= 0.7; if (yolDisi) tutus *= 0.8;
   vl *= Math.exp(-tutus * dt);
   const nx = Math.cos(c.ang), nz = Math.sin(c.ang);
   c.vx = nx * vf - nz * vl; c.vz = nz * vf + nx * vl; c.vl = vl;
@@ -2703,7 +2792,7 @@ function adim(dt) {
     }
   } else if (!G.bitti) G.yarisT += dt;
   if (G.mesajT > 0) { G.mesajT -= dt; if (G.mesajT <= 0) $('mesaj').textContent = ''; }
-  if (!p.bitti && !p.elendi && !G.otopilot) { p.direksiyon = girdi.direksiyon(dt); p.gaz = girdi.gaz(); p.fren = girdi.fren(); p.drift = girdi.drift(); p.nitroAktif = girdi.nitro(); }
+  if (!p.bitti && !p.elendi && !G.otopilot) { p.direksiyon = girdi.direksiyon(dt); p.gaz = girdi.gaz(dt); p.fren = girdi.fren(); p.drift = girdi.drift(); p.nitroAktif = girdi.nitro(); }
   for (const c of G.araclar) aracAdim(c, dt);
   carpismalar();
   G.araclar.slice().sort((a, b) => siraAnahtar(b) - siraAnahtar(a)).forEach((c, i) => c.sira = i);
@@ -2767,14 +2856,14 @@ function adim(dt) {
     if (b.kur <= 0) for (const c of G.araclar) if (!sil && !c.elendi && (c.x - b.x) ** 2 + (c.z - b.z) ** 2 < 2.4 * 2.4) { vur(c, 'bomba', b.sahip === c ? null : b.sahip); sil = true; }
     if (sil) { scene.remove(b.m); G.bombalar.splice(i, 1); }
   }
-  // Tron tarzı Işık Duvarı: 4 sn arkada neon duvar çizer, her parça 4 sn sonra ilk çizildiği yerden başlayarak yok olur
+  // Tron tarzı kalın 3D Işık Duvarı: daha kalın ve daha uzun süre (6.5 sn) sahada kalır
   for (const c of G.araclar) {
     if (c.duvarT <= 0) continue;
     if (c.elendi || G.durum !== 'yaris') { c.duvarT = 0; continue; }
     c.duvarT -= dt;
     const fx = Math.cos(c.ang), fz = Math.sin(c.ang), L = c.m.T.L / 2 + 0.45;
     const bx = c.x - fx * L, bz = c.z - fz * L;
-    if (Math.random() < 0.7) ates.ekle(bx, 0.75, bz, -fx * 4 + (Math.random() - 0.5) * 3, 1.2 + Math.random() * 2, -fz * 4 + (Math.random() - 0.5) * 3, 0.25, 0.45, 0.08, 1, 0.35, 0.12);
+    if (Math.random() < 0.7) ates.ekle(bx, 0.85, bz, -fx * 4 + (Math.random() - 0.5) * 3, 1.2 + Math.random() * 2, -fz * 4 + (Math.random() - 0.5) * 3, 0.25, 0.48, 0.08, 1, 0.35, 0.12);
     if (c.duvarSonX === null) { c.duvarSonX = bx; c.duvarSonZ = bz; continue; }
     const dx = bx - c.duvarSonX, dz = bz - c.duvarSonZ, mes = Math.hypot(dx, dz);
     if (mes >= 0.9) {
@@ -2782,21 +2871,21 @@ function adim(dt) {
       const aci = Math.atan2(dz, dx);
       const matD = duvarMatSablon.clone();
       const dm = new THREE.Mesh(duvarGeo, matD);
-      dm.position.set(mx, 0.82, mz); dm.rotation.y = -aci; dm.scale.set(mes + 0.12, 1, 1);
+      dm.position.set(mx, 0.88, mz); dm.rotation.y = -aci; dm.scale.set(mes + 0.18, 1, 1);
       scene.add(dm);
-      G.duvarlar.push({ ax: c.duvarSonX, az: c.duvarSonZ, bx, bz, mx, mz, t: 0, omur: 4.0, sahip: c, m: dm, mat: matD });
+      G.duvarlar.push({ ax: c.duvarSonX, az: c.duvarSonZ, bx, bz, mx, mz, t: 0, omur: 6.5, sahip: c, m: dm, mat: matD });
       c.duvarSonX = bx; c.duvarSonZ = bz;
     }
   }
   for (let i = G.duvarlar.length - 1; i >= 0; i--) {
     const dw = G.duvarlar[i]; dw.t += dt;
     let sil = dw.t >= dw.omur;
-    // İlk çizilen parçadan başlayarak son 0.45 sn içinde eriyip yok olur
-    if (!sil && dw.t > dw.omur - 0.45) {
-      const f = clamp((dw.omur - dw.t) / 0.45, 0, 1);
+    // İlk çizilen parçadan başlayarak son 0.65 sn içinde eriyip yok olur
+    if (!sil && dw.t > dw.omur - 0.65) {
+      const f = clamp((dw.omur - dw.t) / 0.65, 0, 1);
       dw.mat.opacity = 0.94 * f;
       dw.m.scale.y = Math.max(0.05, f);
-      dw.m.position.y = 0.82 * f;
+      dw.m.position.y = 0.88 * f;
     }
     if (!sil) {
       const sx = dw.bx - dw.ax, sz = dw.bz - dw.az, l2 = sx * sx + sz * sz || 1;
@@ -2872,7 +2961,18 @@ function adim(dt) {
       }
     }
   }
-  // Çivi tuzağı ve zamanla eriyen yağ birikintisi kontrolü
+  // Buz itemi: araç hareket ederken arkasındaki zemini buz tabakasıyla kaplar (her parça 5 sn kalır)
+  for (const c of G.araclar) {
+    if (c.buzYolT <= 0) continue;
+    if (c.elendi || G.durum !== 'yaris') { c.buzYolT = 0; continue; }
+    c.buzYolT -= dt;
+    const fx = Math.cos(c.ang), fz = Math.sin(c.ang), tx = c.x - fx * 3.6, tz = c.z - fz * 3.6;
+    if (c.buzSonX === null || Math.hypot(tx - c.buzSonX, tz - c.buzSonZ) >= 3.0) {
+      buzBirak(c, tx, tz);
+      c.buzSonX = tx; c.buzSonZ = tz;
+    }
+  }
+  // Çivi tuzağı, zamanla eriyen yağ birikintisi ve 5 sn kalan buz zemini kontrolü
   for (let i = G.tuzaklar.length - 1; i >= 0; i--) {
     const tz = G.tuzaklar[i]; tz.t += dt; tz.kur -= dt;
     const omur = tz.omur || 35;
@@ -2885,9 +2985,26 @@ function adim(dt) {
       tz.r = (tz.r0 || 2.6) * olcek;
       if (tz.mat) tz.mat.opacity = Math.max(0, 1 - k);
     }
+    // Buz zemini 5 saniye kalır, son 0.65 sn içinde eriyerek kaybolur
+    if (!sil && tz.tur === 'buz' && tz.t > omur - 0.65) {
+      const f = clamp((omur - tz.t) / 0.65, 0, 1);
+      if (tz.mat) tz.mat.opacity = 0.92 * f;
+    }
     if (tz.kur <= 0) {
       for (const c of G.araclar) {
         if (sil || c.elendi || (c.x - tz.x) ** 2 + (c.z - tz.z) ** 2 > tz.r * tz.r) continue;
+        if (tz.tur === 'buz') {
+          if (c === tz.sahip && tz.t < 0.7) continue;
+          if (c.kalkan > 0) { kalkanEngelle(c, tz.sahip === c ? null : tz.sahip, false); continue; }
+          const yeniBuz = c.buzKayT <= 0.15;
+          c.buzKayT = 1.4; c.buzT = Math.max(c.buzT, 0.5);
+          if (yeniBuz) {
+            bildir(c, 'Buzda kayıyorsun! Kontrol zorlaştı', '#9fe4ff');
+            if (tz.sahip && tz.sahip !== c) bildir(tz.sahip, c.ad + ' buzda kaydı!', '#7dff9a');
+            if (sesMesafe(c.x, c.z) < 70) ses.gurultu(0.22, 0.12, 5200, 1800, 'highpass');
+          }
+          continue; // Buz tabakası 5 saniye boyunca zeminde kalır, tek araçla silinmez
+        }
         sil = true;
         if (c.kalkan > 0) { kalkanEngelle(c, tz.sahip === c ? null : tz.sahip, false); continue; }
         if (tz.tur === 'civi') {
@@ -2996,7 +3113,7 @@ function adim(dt) {
 
 // ---------- Girdi (Klavye, Dokunmatik ve Jiroskop) ----------
 const tuslar = {};
-let tekerAci = 0, tekerHedef = 0, tekerTutuluyor = false, pedalGaz = false, pedalFren = false, pedalNitro = false, nitroKilit = false, klavyeDir = 0, okSol = false, okSag = false, jiroDir = 0;
+let tekerAci = 0, tekerHedef = 0, tekerTutuluyor = false, pedalGaz = false, pedalFren = false, pedalNitro = false, nitroKilit = false, klavyeDir = 0, gazYumusak = 0, okSol = false, okSag = false, jiroDir = 0, yerlesimAcik = false;
 function jiroIzin() {
   try {
     if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
@@ -3032,7 +3149,15 @@ const girdi = {
     $('direksiyonG').setAttribute('transform', `rotate(${d * 110})`);
     return d;
   },
-  gaz() { return (tuslar.ArrowUp || tuslar.KeyW || pedalGaz) ? 1 : 0; },
+  gaz(dt) {
+    const basili = (tuslar.ArrowUp || tuslar.KeyW || pedalGaz) ? 1 : 0;
+    const gh = clamp(kayit.gazHassasiyet || 1, 0.5, 1.5);
+    if (!basili) { gazYumusak = 0; return 0; }
+    // Gaz hassasiyeti: düşükte yumuşak kademeli ivmelenme, yüksekte anında tam gaz tepkisi
+    const hiz = 2.4 + (gh - 0.5) * 14;
+    gazYumusak = Math.min(1, gazYumusak + hiz * (dt || 0.016));
+    return clamp(gazYumusak * (0.78 + gh * 0.28), 0, 1.18);
+  },
   fren() { return !!(tuslar.ArrowDown || tuslar.KeyS || pedalFren); },
   drift() { return !!tuslar.Space; },
   nitro() {
@@ -3313,8 +3438,93 @@ function ayarYaz() {
     inp.value = String(v);
     if (inp.nextElementSibling) inp.nextElementSibling.textContent = v + '%';
   });
-  document.documentElement.style.setProperty('--kb', String(clamp(kayit.kontrolBoyut || 1, 0.7, 1.4)));
-  dirModYaz(kayit.kontrol); ses.sesGuncelle();
+  dirModYaz(kayit.kontrol); ses.sesGuncelle(); yerlesimUygula();
+}
+// ---------- Yerleşim (Tüm Tuşların Konum & Boyut Düzenleyicisi) ----------
+const YERLESIM_OGE = [
+  ['direksiyon', 'Direksiyon'], ['okTuslar', 'Ok Tuşları'], ['gaz', 'GAZ'], ['fren', 'FREN'],
+  ['silahlar', 'Eşyalar / Nitro'], ['durBtn', 'Duraklat'], ['kameraBtn', 'Kamera'],
+  ['harita', 'Mini Harita'], ['hizgost', 'Hız Göstergesi']
+];
+let yerSeciliId = null, yerDonus = 'ayarlar';
+function yerlesimUygula() {
+  const y = kayit.yerlesim || {};
+  for (const [id] of YERLESIM_OGE) {
+    const el = $(id); if (!el) continue;
+    el.classList.add('yer-oge');
+    const a = y[id];
+    if (a && typeof a.x === 'number' && typeof a.y === 'number') {
+      el.style.left = a.x + '%'; el.style.top = a.y + '%';
+      el.style.right = 'auto'; el.style.bottom = 'auto';
+      el.style.transform = `translate(-50%,-50%) scale(${a.s || 1})`;
+    } else {
+      el.style.left = ''; el.style.top = ''; el.style.right = ''; el.style.bottom = '';
+      el.style.transform = a && a.s && a.s !== 1 ? `scale(${a.s})` : '';
+    }
+  }
+}
+function yerSec(id) {
+  yerSeciliId = id;
+  for (const [oid, ad] of YERLESIM_OGE) {
+    const el = $(oid); if (el) el.classList.toggle('yer-sec', oid === id);
+    if (oid === id) $('yerlesimAd').textContent = ad;
+  }
+  const s = (kayit.yerlesim && kayit.yerlesim[id] && kayit.yerlesim[id].s) || 1;
+  const pct = Math.round(s * 100);
+  $('yerBoyut').value = String(pct); $('yerBoyutYazi').textContent = pct + '%';
+}
+function yerlesimAc(donus) {
+  yerDonus = donus || 'ayarlar';
+  yerlesimAcik = true;
+  ekran(null);
+  document.body.classList.add('yerlesimMod');
+  yerlesimUygula();
+  yerSec('gaz');
+}
+function yerlesimKapat() {
+  yerlesimAcik = false;
+  document.body.classList.remove('yerlesimMod');
+  for (const [oid] of YERLESIM_OGE) { const el = $(oid); if (el) el.classList.remove('yer-sec'); }
+  kaydet();
+  ekran(yerDonus);
+}
+$('yerlesimBtn').addEventListener('click', () => yerlesimAc('ayarlar'));
+$('yerlesimBtn2').addEventListener('click', () => yerlesimAc('duraklat'));
+$('yerKaydet').addEventListener('click', yerlesimKapat);
+$('yerSifirla').addEventListener('click', () => { kayit.yerlesim = {}; kaydet(); yerlesimUygula(); if (yerSeciliId) yerSec(yerSeciliId); });
+$('yerBoyut').addEventListener('input', () => {
+  if (!yerSeciliId) return;
+  const s = Number($('yerBoyut').value) / 100;
+  $('yerBoyutYazi').textContent = Math.round(s * 100) + '%';
+  if (!kayit.yerlesim) kayit.yerlesim = {};
+  if (!kayit.yerlesim[yerSeciliId]) {
+    const r = $(yerSeciliId).getBoundingClientRect();
+    kayit.yerlesim[yerSeciliId] = { x: ((r.left + r.width / 2) / innerWidth) * 100, y: ((r.top + r.height / 2) / innerHeight) * 100, s };
+  } else kayit.yerlesim[yerSeciliId].s = s;
+  yerlesimUygula();
+});
+for (const [id] of YERLESIM_OGE) {
+  const el = $(id); if (!el) continue;
+  let suruk = false, ox = 0, oy = 0;
+  el.addEventListener('pointerdown', e => {
+    if (!yerlesimAcik) return;
+    e.preventDefault(); e.stopPropagation();
+    yerSec(id);
+    const r = el.getBoundingClientRect();
+    ox = e.clientX - (r.left + r.width / 2); oy = e.clientY - (r.top + r.height / 2);
+    suruk = true; el.setPointerCapture(e.pointerId);
+  }, true);
+  el.addEventListener('pointermove', e => {
+    if (!yerlesimAcik || !suruk) return;
+    e.preventDefault();
+    const x = clamp(((e.clientX - ox) / innerWidth) * 100, 4, 96);
+    const y = clamp(((e.clientY - oy) / innerHeight) * 100, 6, 94);
+    if (!kayit.yerlesim) kayit.yerlesim = {};
+    const s = (kayit.yerlesim[id] && kayit.yerlesim[id].s) || 1;
+    kayit.yerlesim[id] = { x: Number(x.toFixed(2)), y: Number(y.toFixed(2)), s };
+    yerlesimUygula();
+  }, true);
+  for (const ev of ['pointerup', 'pointercancel']) el.addEventListener(ev, () => { suruk = false; }, true);
 }
 document.querySelectorAll('#ayarlar .secim button').forEach(b => b.addEventListener('click', () => {
   kayit.kontrol = b.dataset.v;
@@ -3432,7 +3642,7 @@ $('basla').addEventListener('click', basla);
 $('tekrarBtn').addEventListener('click', basla);
 $('yenidenBtn').addEventListener('click', basla);
 $('devamBtn').addEventListener('click', () => duraklat(false));
-$('durBtn').addEventListener('click', () => duraklat(true));
+$('durBtn').addEventListener('click', () => { if (yerlesimAcik) return; duraklat(true); });
 function modSec(m) {
   oyunMod = m;
   document.querySelectorAll('#modSecim button').forEach(b => b.classList.toggle('sec', b.dataset.mod === m));
@@ -3459,7 +3669,7 @@ document.querySelectorAll('#denemePanel button').forEach(b => b.addEventListener
 }));
 function kameraYaz() { $('kameraBtn').textContent = kayit.kamera === 1 ? '📷 Uzak' : '📷 Yakın'; }
 function kameraDegis() { kayit.kamera = kayit.kamera === 1 ? 0 : 1; kaydet(); kameraYaz(); }
-$('kameraBtn').addEventListener('click', () => { ses.baslat(); kameraDegis(); });
+$('kameraBtn').addEventListener('click', () => { if (yerlesimAcik) return; ses.baslat(); kameraDegis(); });
 kameraYaz();
 function dirModYaz(mod) {
   document.body.classList.toggle('okMod', mod === 'ok');
@@ -3483,8 +3693,9 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => { tuslar[e.code] = false; });
 addEventListener('blur', () => { for (const k in tuslar) tuslar[k] = false; pedalGaz = pedalFren = pedalNitro = nitroKilit = okSol = okSag = false; $('nitroBtn').classList.remove('basili'); duraklat(true); });
-document.querySelectorAll('.silah').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); ses.baslat(); if (G) silahAt(oyuncu(), b.dataset.s); }));
+document.querySelectorAll('.silah').forEach(b => b.addEventListener('pointerdown', e => { if (yerlesimAcik) return; e.preventDefault(); ses.baslat(); if (G) silahAt(oyuncu(), b.dataset.s); }));
 $('nitroBtn').addEventListener('pointerdown', e => {
+  if (yerlesimAcik) return;
   e.preventDefault(); ses.baslat();
   if (G && G.durum === 'yaris' && G.mod !== 'hayatta' && oyuncu().nitro > 1) {
     nitroKilit = true; $('nitroBtn').classList.add('basili');
@@ -3492,13 +3703,13 @@ $('nitroBtn').addEventListener('pointerdown', e => {
 });
 for (const [id, ayarla] of [['gaz', v => pedalGaz = v], ['fren', v => pedalFren = v], ['okSol', v => okSol = v], ['okSag', v => okSag = v]]) {
   const b = $(id);
-  b.addEventListener('pointerdown', e => { e.preventDefault(); ses.baslat(); ayarla(true); b.classList.add('basili'); b.setPointerCapture(e.pointerId); });
+  b.addEventListener('pointerdown', e => { if (yerlesimAcik) return; e.preventDefault(); ses.baslat(); ayarla(true); b.classList.add('basili'); b.setPointerCapture(e.pointerId); });
   for (const ev of ['pointerup', 'pointercancel']) b.addEventListener(ev, () => { ayarla(false); b.classList.remove('basili'); });
 }
 {
   const d = $('direksiyon'); let sonAci = 0, sonX = 0;
   const aci = e => { const r = d.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
-  d.addEventListener('pointerdown', e => { e.preventDefault(); ses.baslat(); tekerTutuluyor = true; sonAci = aci(e); sonX = e.clientX; tekerHedef = tekerAci; d.setPointerCapture(e.pointerId); });
+  d.addEventListener('pointerdown', e => { if (yerlesimAcik) return; e.preventDefault(); ses.baslat(); tekerTutuluyor = true; sonAci = aci(e); sonX = e.clientX; tekerHedef = tekerAci; d.setPointerCapture(e.pointerId); });
   d.addEventListener('pointermove', e => {
     if (!tekerTutuluyor) return;
     const r = d.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
