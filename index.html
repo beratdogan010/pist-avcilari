@@ -82,7 +82,7 @@ body.hayattaMod #nitroBar,body.hayattaMod #nitroEtiket,body.hayattaMod #nitroBtn
 .kontrol{position:fixed;touch-action:none}
 #direksiyon{left:16px;bottom:16px;width:150px;height:150px;cursor:grab}
 #okTuslar{left:16px;bottom:16px;display:none;gap:12px}
-#okTuslar button{width:76px;height:96px;border-radius:16px;border:2px solid rgba(255,255,255,.55);background:rgba(8,12,22,.55);color:#fff;font-size:34px;cursor:pointer;touch-action:none}
+#okTuslar button{width:92px;height:108px;border-radius:18px;border:2px solid rgba(255,255,255,.55);background:rgba(8,12,22,.55);color:#fff;font-size:38px;cursor:pointer;touch-action:none}
 #okTuslar button.basili{background:rgba(255,210,63,.55)}
 body.okMod #okTuslar{display:flex}body.okMod #direksiyon{display:none}
 body.jiroMod #direksiyon,body.jiroMod #okTuslar{display:none}
@@ -175,8 +175,8 @@ details.bilgi[open] summary{margin-bottom:8px}
   #denemePanel{top:var(--st);max-width:46vw;padding:4px 6px;gap:4px;border-radius:11px}
   #denemePanel button{font-size:10px;padding:4px 6px;border-radius:6px}
   #direksiyon{left:var(--sl);bottom:var(--sb);width:116px;height:116px}
-  #okTuslar{left:var(--sl);bottom:var(--sb);gap:8px}
-  #okTuslar button{width:66px;height:78px;font-size:28px;border-radius:14px}
+  #okTuslar{left:var(--sl);bottom:var(--sb);gap:10px}
+  #okTuslar button{width:80px;height:92px;font-size:34px;border-radius:16px}
   #harita{left:var(--sl);bottom:calc(var(--sb) + 124px);width:84px;height:84px;border-radius:11px}
   #pedallar{right:var(--sr);bottom:var(--sb);gap:8px}
   .pedal{width:56px;font-size:11px;border-radius:11px}
@@ -205,7 +205,7 @@ details.bilgi[open] summary{margin-bottom:8px}
   #canKutu{width:144px;padding:6px 10px}#bilgi{padding:6px 10px}#sira{font-size:24px}
   #durBtn{top:96px}#kameraBtn{left:12px;right:auto;top:138px;padding:0 8px;font-size:11px}
   #silahlar{gap:8px}.silah{width:60px;height:60px;font-size:10px}.silah svg{width:24px;height:24px}
-  #direksiyon{width:124px;height:124px}#okTuslar button{width:62px;height:82px;font-size:28px}
+  #direksiyon{width:124px;height:124px}#okTuslar button{width:76px;height:94px;font-size:32px}
   #harita{width:104px;height:104px;bottom:148px}
   .pedal{width:54px}#gaz{height:98px}#fren{height:70px}#nitroBtn{height:64px}
   #hizgost{padding:3px 10px;min-width:96px}#hizgost b{font-size:22px}#mesaj{font-size:52px}
@@ -2134,7 +2134,7 @@ function tuyPatlat(x, z, adet) {
   for (let i = 0; i < 18; i++) { const a = Math.random() * TAU; duman.ekle(x, 1, z, Math.cos(a) * 3, 1.5, Math.sin(a) * 3, 0.9, 1.2, 4, 0.92, 0.92, 0.9, 0.6); }
 }
 function tavukYap(c, sahip) {
-  c.tavuk = 5; c.tufekT = 0;
+  c.tavuk = 3.75; c.tufekT = 0;
   tuyPatlat(c.x, c.z, 40);
   bildir(c, 'Tavuğa döndün! 5 saniye yavaşsın', '#ffd23f'); bildir(sahip, c.ad + ' tavuğa döndü!', '#7dff9a');
   if (sesMesafe(c.x, c.z) < 90) for (let i = 0; i < 3; i++) { ses.ton(620 + i * 40, 0.09, 'square', 0.07, 900, i * 0.16); ses.ton(420, 0.07, 'square', 0.05, 300, i * 0.16 + 0.07); }
@@ -2425,7 +2425,8 @@ function aracAdim(c, dt) {
   }
   const kapali = G.durum === 'geri' || c.don > 0 || c.emp > 0 || c.elendi;
   // Nitro & Pist üstü hızlanma şeridi (Hayatta Kalma modunda nitro kapalı)
-  const nitroYaniyor = !hayatta && !kapali && c.nitroAktif && c.nitro > 1 && c.gaz > 0 && !c.fren;
+  const nitroYaniyor = !hayatta && !kapali && c.nitroAktif && c.nitro > 1 && !c.fren && (c.gaz > 0 || c.oyuncu);
+  if (nitroYaniyor && c.oyuncu) c.gaz = 1;
   if (nitroYaniyor) {
     c.nitro = Math.max(0, c.nitro - 28 * dt);
     maxV *= 1.32;
@@ -2985,7 +2986,7 @@ function adim(dt) {
 
 // ---------- Girdi (Klavye, Dokunmatik ve Jiroskop) ----------
 const tuslar = {};
-let tekerAci = 0, tekerTutuluyor = false, pedalGaz = false, pedalFren = false, pedalNitro = false, klavyeDir = 0, okSol = false, okSag = false, jiroDir = 0;
+let tekerAci = 0, tekerHedef = 0, tekerTutuluyor = false, pedalGaz = false, pedalFren = false, pedalNitro = false, nitroKilit = false, klavyeDir = 0, okSol = false, okSag = false, jiroDir = 0;
 function jiroIzin() {
   try {
     if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
@@ -3006,16 +3007,29 @@ const girdi = {
   direksiyon(dt) {
     let hedef = 0; if (tuslar.ArrowLeft || tuslar.KeyA || okSol) hedef -= 1; if (tuslar.ArrowRight || tuslar.KeyD || okSag) hedef += 1;
     klavyeDir += clamp(hedef - klavyeDir, -5 * dt, 5 * dt);
-    if (!tekerTutuluyor) tekerAci += -tekerAci * Math.min(1, 8 * dt);
+    if (!tekerTutuluyor) { tekerHedef = 0; tekerAci += -tekerAci * Math.min(1, 10 * dt); }
+    else tekerAci += (tekerHedef - tekerAci) * (1 - Math.exp(-20 * dt));
+    // Küçük ölü bölge (4°) + yumuşak kademeli eğri ile hassas direksiyon kontrolü
+    let tNorm = 0;
+    if (Math.abs(tekerAci) > 4) {
+      const s = Math.sign(tekerAci), n = clamp((Math.abs(tekerAci) - 4) / 106, 0, 1);
+      tNorm = s * Math.pow(n, 1.35);
+    }
     const jiroKatki = kayit.kontrol === 'jiro' ? jiroDir : 0;
-    const d = clamp(klavyeDir + tekerAci / 110 + jiroKatki, -1, 1);
+    const d = clamp(klavyeDir + tNorm + jiroKatki, -1, 1);
     $('direksiyonG').setAttribute('transform', `rotate(${d * 110})`);
     return d;
   },
   gaz() { return (tuslar.ArrowUp || tuslar.KeyW || pedalGaz) ? 1 : 0; },
   fren() { return !!(tuslar.ArrowDown || tuslar.KeyS || pedalFren); },
   drift() { return !!tuslar.Space; },
-  nitro() { return !!(tuslar.ShiftLeft || tuslar.ShiftRight || tuslar.KeyE || pedalNitro); }
+  nitro() {
+    const p = G && oyuncu();
+    if (nitroKilit && (!p || p.nitro <= 1 || p.elendi || p.bitti || G.mod === 'hayatta' || G.durum !== 'yaris')) {
+      nitroKilit = false; $('nitroBtn').classList.remove('basili');
+    }
+    return nitroKilit;
+  }
 };
 
 // ---------- Kamera ve dikiz aynası (Tek yakın arkadan takip kamerası) ----------
@@ -3151,7 +3165,7 @@ function silahGuncelle() {
   $('yuva').textContent = 'EŞYA ' + p.envanter.length + '/' + esyaMax();
   const nitroVar = G.mod !== 'hayatta' && (p.nitro || 0) > 1;
   $('nitroBtn').classList.toggle('bos', !nitroVar);
-  if (!nitroVar && pedalNitro) { pedalNitro = false; $('nitroBtn').classList.remove('basili'); }
+  if (!nitroVar && (pedalNitro || nitroKilit)) { pedalNitro = false; nitroKilit = false; $('nitroBtn').classList.remove('basili'); }
 }
 let sonHud = 0;
 function hudGuncelle() {
@@ -3178,7 +3192,7 @@ function hudGuncelle() {
   $('nitroDolu').style.width = Math.round(p.nitro || 0) + '%';
   const nitroVar = G.mod !== 'hayatta' && (p.nitro || 0) > 1;
   $('nitroBtn').classList.toggle('bos', !nitroVar);
-  if (!nitroVar && pedalNitro) { pedalNitro = false; $('nitroBtn').classList.remove('basili'); }
+  if (!nitroVar && (pedalNitro || nitroKilit)) { pedalNitro = false; nitroKilit = false; $('nitroBtn').classList.remove('basili'); }
   // gelen roket uyarısı
   const roketTehdit = G.durum === 'yaris' && !p.elendi && G.roketler.some(r => r.hedef === p && Math.hypot(r.x - p.x, r.z - p.z) < 75);
   $('tehditUyari').classList.toggle('acik', roketTehdit);
@@ -3429,7 +3443,7 @@ function dirModYaz(mod) {
   document.body.classList.toggle('okMod', mod === 'ok');
   document.body.classList.toggle('jiroMod', mod === 'jiro');
   if (mod !== 'ok') okSol = okSag = false;
-  if (mod !== 'direksiyon') { tekerAci = 0; tekerTutuluyor = false; }
+  if (mod !== 'direksiyon') { tekerAci = 0; tekerHedef = 0; tekerTutuluyor = false; }
 }
 const SILAH_TUS = { Digit1: 'kalkan', KeyZ: 'kalkan', Digit2: 'bomba', KeyX: 'bomba', Digit3: 'roket', KeyC: 'roket', Digit4: 'emp', KeyV: 'emp', Numpad1: 'kalkan', Numpad2: 'bomba', Numpad3: 'roket', Numpad4: 'emp', Digit5: 'tamir', KeyB: 'tamir', Numpad5: 'tamir', Digit6: 'tavuk', KeyN: 'tavuk', Numpad6: 'tavuk', Digit7: 'tufek', KeyM: 'tufek', Numpad7: 'tufek', Digit8: 'alev', KeyF: 'alev', Numpad8: 'alev', Digit9: 'buz', KeyG: 'buz', Numpad9: 'buz', Digit0: 'civi', KeyH: 'civi', Numpad0: 'civi', KeyQ: 'yag', KeyT: 'duvar', KeyR: 'testere', KeyY: 'tokmak' };
 addEventListener('keydown', e => {
@@ -3437,24 +3451,46 @@ addEventListener('keydown', e => {
   ses.baslat();
   if (e.repeat) return;
   tuslar[e.code] = true;
+  if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyE') && G && G.durum === 'yaris' && G.mod !== 'hayatta' && oyuncu().nitro > 1) {
+    nitroKilit = true; $('nitroBtn').classList.add('basili');
+  }
   if (SILAH_TUS[e.code] && G && G.durum === 'yaris') silahAt(oyuncu(), SILAH_TUS[e.code]);
   if (e.code === 'KeyK') kameraDegis();
   if (e.code === 'KeyP' || e.code === 'Escape') duraklat(G && G.durum !== 'durdu');
   if (e.code === 'Enter' && $('giris').classList.contains('acik')) basla();
 });
 addEventListener('keyup', e => { tuslar[e.code] = false; });
-addEventListener('blur', () => { for (const k in tuslar) tuslar[k] = false; pedalGaz = pedalFren = pedalNitro = okSol = okSag = false; duraklat(true); });
+addEventListener('blur', () => { for (const k in tuslar) tuslar[k] = false; pedalGaz = pedalFren = pedalNitro = nitroKilit = okSol = okSag = false; $('nitroBtn').classList.remove('basili'); duraklat(true); });
 document.querySelectorAll('.silah').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); ses.baslat(); if (G) silahAt(oyuncu(), b.dataset.s); }));
-for (const [id, ayarla] of [['gaz', v => pedalGaz = v], ['fren', v => pedalFren = v], ['nitroBtn', v => pedalNitro = v], ['okSol', v => okSol = v], ['okSag', v => okSag = v]]) {
+$('nitroBtn').addEventListener('pointerdown', e => {
+  e.preventDefault(); ses.baslat();
+  if (G && G.durum === 'yaris' && G.mod !== 'hayatta' && oyuncu().nitro > 1) {
+    nitroKilit = true; $('nitroBtn').classList.add('basili');
+  }
+});
+for (const [id, ayarla] of [['gaz', v => pedalGaz = v], ['fren', v => pedalFren = v], ['okSol', v => okSol = v], ['okSag', v => okSag = v]]) {
   const b = $(id);
   b.addEventListener('pointerdown', e => { e.preventDefault(); ses.baslat(); ayarla(true); b.classList.add('basili'); b.setPointerCapture(e.pointerId); });
   for (const ev of ['pointerup', 'pointercancel']) b.addEventListener(ev, () => { ayarla(false); b.classList.remove('basili'); });
 }
 {
-  const d = $('direksiyon'); let bas = 0, aci0 = 0;
+  const d = $('direksiyon'); let sonAci = 0, sonX = 0;
   const aci = e => { const r = d.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
-  d.addEventListener('pointerdown', e => { e.preventDefault(); ses.baslat(); tekerTutuluyor = true; bas = aci(e); aci0 = tekerAci; d.setPointerCapture(e.pointerId); });
-  d.addEventListener('pointermove', e => { if (!tekerTutuluyor) return; let f = aci(e) - bas; while (f > 180) f -= 360; while (f < -180) f += 360; tekerAci = clamp(aci0 + f, -110, 110); });
+  d.addEventListener('pointerdown', e => { e.preventDefault(); ses.baslat(); tekerTutuluyor = true; sonAci = aci(e); sonX = e.clientX; tekerHedef = tekerAci; d.setPointerCapture(e.pointerId); });
+  d.addEventListener('pointermove', e => {
+    if (!tekerTutuluyor) return;
+    const r = d.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const mes = Math.hypot(e.clientX - cx, e.clientY - cy), yeniAci = aci(e);
+    if (mes >= 18) {
+      let f = yeniAci - sonAci;
+      while (f > 180) f -= 360;
+      while (f < -180) f += 360;
+      tekerHedef = clamp(tekerHedef + clamp(f, -32, 32) * 0.82, -110, 110);
+    } else {
+      tekerHedef = clamp(tekerHedef + (e.clientX - sonX) * 1.35, -110, 110);
+    }
+    sonAci = yeniAci; sonX = e.clientX;
+  });
   for (const ev of ['pointerup', 'pointercancel']) d.addEventListener(ev, () => { tekerTutuluyor = false; });
 }
 
