@@ -1253,7 +1253,7 @@ function arabaModeli(k, tip = k, renk = RENK[k], serit = SERIT[k], desen = k) {
   // Opak siyah camlı kabin + boyalı tavan (iç mekân görünmez, ek çizim yükü yok)
   const K = T.kab, kabOn = K.bas + K.boy, kabArka = K.bas, tavanY = K.taban + K.yuk;
   const onTepe = kabArka + K.boy * (1 - K.on * 0.58), arkaTepe = K.arkaDik ? kabArka + 0.24 : kabArka + K.boy * 0.26;
-  const tavanX = (onTepe + arkaTepe) * 0.5;
+  const tavanX = (onTepe + arkaTepe) * 0.5, icMerkez = (kabOn + kabArka) * 0.5;
   ekle(kabinUret(K), [camMat, tavanBoya], 0, 0, 0);
   // Gerçekçi A, B ve C sütunları (ön/yan/arka cam çerçeveleri)
   const sutun = (ax, ay, bx, by, zAlt, zUst, mat, kalin) => {
