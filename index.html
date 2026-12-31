@@ -80,15 +80,15 @@ body.hayattaMod #nitroBar,body.hayattaMod #nitroEtiket,body.hayattaMod #nitroBtn
 #ucanKatman{inset:0;overflow:hidden}
 .ucan{position:absolute;transform:translate(-50%,-50%);font-size:16px;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.5);white-space:nowrap;will-change:transform,opacity}
 .kontrol{position:fixed;touch-action:none}
-#direksiyon{left:16px;bottom:16px;width:150px;height:150px;cursor:grab;transform-origin:center center}
-#okTuslar{left:16px;bottom:16px;display:none;gap:12px;transform-origin:center center}
+#direksiyon{left:16px;bottom:16px;width:150px;height:150px;cursor:grab;transform-origin:center center;opacity:var(--k-op,1)}
+#okTuslar{left:16px;bottom:16px;display:none;gap:12px;transform-origin:center center;opacity:var(--k-op,1)}
 #okTuslar button{width:92px;height:108px;border-radius:18px;border:2px solid rgba(255,255,255,.55);background:rgba(8,12,22,.55);color:#fff;font-size:38px;cursor:pointer;touch-action:none}
 #okTuslar button.basili{background:rgba(255,210,63,.55)}
 body.okMod #okTuslar{display:flex}body.okMod #direksiyon{display:none}
 body.jiroMod #direksiyon,body.jiroMod #okTuslar{display:none}
 #kameraBtn{left:60px;top:112px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(8,12,22,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:0 12px;cursor:pointer}
 #harita{left:16px;bottom:180px;width:150px;height:150px;border-radius:14px;background:rgba(8,12,22,.5)}
-.pedal{position:fixed;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:0;border:0;background:none;color:#fff;font:inherit;cursor:pointer}
+.pedal{position:fixed;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:0;border:0;background:none;color:#fff;font:inherit;cursor:pointer;opacity:var(--k-op,1)}
 .pedalYuz{width:100%;flex:1;box-sizing:border-box;border-radius:10px 10px 14px 14px;border:2px solid #cbd5e1;background:linear-gradient(180deg,#94a3b8 0%,#64748b 22%,#475569 78%,#334155 100%);box-shadow:inset 0 2px 4px rgba(255,255,255,.55),inset 0 -4px 8px rgba(0,0,0,.55),0 6px 14px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:8px 7px}
 .pedalYuz i{display:block;width:100%;height:7px;border-radius:4px;background:linear-gradient(180deg,#0f172a,#1e293b);box-shadow:inset 0 1px 2px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.28)}
 #fren .pedalYuz{border-radius:12px;border-color:#fca5a5;background:linear-gradient(180deg,#7f8ea3 0%,#475569 30%,#334155 85%,#1e293b 100%);padding:7px 8px}
@@ -109,7 +109,7 @@ body.yerlesimMod #silahlar #nitroBtn{display:flex!important}
 body.yerlesimMod #silahlar .silah[data-s="kalkan"]{display:flex!important}
 body.yerlesimMod #bilgi,body.yerlesimMod #canKutu,body.yerlesimMod #ortaSayac,body.yerlesimMod #denemePanel,body.yerlesimMod #ruletKutu,body.yerlesimMod #tehditUyari,body.yerlesimMod #mesaj,body.yerlesimMod #bildirim,body.yerlesimMod #hizCizgi,body.yerlesimMod #ekranEfekt,body.yerlesimMod #ucanKatman{display:none!important}
 .yer-oge{transition:outline-color .15s}
-body.yerlesimMod .yer-oge{outline:2px dashed rgba(255,210,63,.85);outline-offset:3px;cursor:grab!important;pointer-events:auto!important;z-index:60}
+body.yerlesimMod .yer-oge{outline:2px dashed rgba(255,210,63,.85);outline-offset:3px;cursor:grab!important;pointer-events:auto!important;z-index:60;opacity:1!important}
 body.yerlesimMod .yer-oge *{pointer-events:none!important}
 body.yerlesimMod .yer-oge.yer-sec{outline:3px solid #ffd23f;box-shadow:0 0 0 4px rgba(255,210,63,.28)!important;z-index:70}
 #yerlesimBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:100;display:none;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px;background:rgba(10,16,30,.92);border:1.5px solid #ffd23f;border-radius:14px;padding:7px 12px;box-shadow:0 10px 30px rgba(0,0,0,.55);max-width:94vw}
@@ -348,6 +348,7 @@ details.bilgi[open] summary{margin-bottom:8px}
   <div class="satir"><span>Sürüş kontrolü</span><div class="secim" data-ayar="kontrol"><button data-v="direksiyon">Direksiyon</button><button data-v="ok">Ok tuşları</button><button data-v="jiro">Jiroskop</button></div></div>
   <div class="ayarGrup">Yerleşim</div>
   <div class="satir"><span>Tuş konum & boyutları</span><button class="b" id="yerlesimBtn" style="margin:0;padding:8px 14px;font-size:13px">📐 Yerleşimi Düzenle</button></div>
+  <div class="satir"><span>Tuş şeffaflığı</span><div class="sesSlider"><input type="range" min="25" max="100" value="100" data-ayar-slider="seffaflik"><b>100%</b></div></div>
   <div class="ayarGrup">Direksiyon ve Gaz Hassasiyeti</div>
   <div class="satir"><span>Direksiyon hassasiyeti</span><div class="sesSlider"><input type="range" min="50" max="150" value="100" data-ayar-slider="hassasiyet"><b>100%</b></div></div>
   <div class="satir"><span>Gaz hassasiyeti</span><div class="sesSlider"><input type="range" min="50" max="150" value="100" data-ayar-slider="gazHassasiyet"><b>100%</b></div></div>
@@ -361,6 +362,7 @@ details.bilgi[open] summary{margin-bottom:8px}
 
 <div class="ekran" id="duraklat">
   <h2>Duraklatıldı</h2>
+  <div class="sesSatir"><span>👁️ Tuş şeffaflığı</span><div class="sesSlider"><input type="range" min="25" max="100" value="100" data-ayar-slider="seffaflik"><b>100%</b></div></div>
   <div class="sesSatir"><span>🔊 Oyun sesi</span><div class="sesSlider"><input type="range" min="0" max="100" value="75" data-vol="sfx"><b>75%</b></div></div>
   <div class="sesSatir"><span>🎵 Müzik sesi</span><div class="sesSlider"><input type="range" min="0" max="100" value="45" data-vol="muzik"><b>45%</b></div></div>
   <div>
@@ -406,8 +408,8 @@ const TAU = Math.PI * 2, TUR = 3, W = 14;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 // ---------- Kayıt (puan, garaj, ayarlar tarayıcıda saklanır) ----------
 const KAYIT_ANAHTAR = 'pistAvcilariKayit';
-const kayit = { puan: 0, arac: 0, sahip: [0], yukselt: {}, gorunum: {}, ses: true, sfxVol: 0.75, muzikVol: 0.45, kontrol: 'direksiyon', kamera: 0, kontrolBoyut: 1, hassasiyet: 1, gazHassasiyet: 1, yerlesim: {} };
-try { const k = JSON.parse(localStorage.getItem(KAYIT_ANAHTAR) || 'null'); if (k) { Object.assign(kayit, k); if (k.sfxVol === undefined) kayit.sfxVol = k.ses === false ? 0 : 0.75; if (k.muzikVol === undefined) kayit.muzikVol = k.ses === false ? 0 : 0.45; if (!k.kontrolBoyut) kayit.kontrolBoyut = 1; if (!k.hassasiyet) kayit.hassasiyet = 1; if (!k.gazHassasiyet) kayit.gazHassasiyet = 1; if (!k.yerlesim || typeof k.yerlesim !== 'object') kayit.yerlesim = {}; } else if (localStorage.getItem('pistAvcilariKontrol') === 'ok') kayit.kontrol = 'ok'; } catch (e) {}
+const kayit = { puan: 0, arac: 0, sahip: [0], yukselt: {}, gorunum: {}, ses: true, sfxVol: 0.75, muzikVol: 0.45, kontrol: 'direksiyon', kamera: 0, kontrolBoyut: 1, hassasiyet: 1, gazHassasiyet: 1, seffaflik: 1, yerlesim: {} };
+try { const k = JSON.parse(localStorage.getItem(KAYIT_ANAHTAR) || 'null'); if (k) { Object.assign(kayit, k); if (k.sfxVol === undefined) kayit.sfxVol = k.ses === false ? 0 : 0.75; if (k.muzikVol === undefined) kayit.muzikVol = k.ses === false ? 0 : 0.45; if (!k.kontrolBoyut) kayit.kontrolBoyut = 1; if (!k.hassasiyet) kayit.hassasiyet = 1; if (!k.gazHassasiyet) kayit.gazHassasiyet = 1; if (!k.seffaflik) kayit.seffaflik = 1; if (!k.yerlesim || typeof k.yerlesim !== 'object') kayit.yerlesim = {}; } else if (localStorage.getItem('pistAvcilariKontrol') === 'ok') kayit.kontrol = 'ok'; } catch (e) {}
 function kaydet() { try { localStorage.setItem(KAYIT_ANAHTAR, JSON.stringify(kayit)); } catch (e) {} }
 const wrapA = a => { while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return a; };
 function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
@@ -3456,6 +3458,7 @@ function ayarYaz() {
     inp.value = String(v);
     if (inp.nextElementSibling) inp.nextElementSibling.textContent = v + '%';
   });
+  document.documentElement.style.setProperty('--k-op', String(clamp(kayit.seffaflik || 1, 0.25, 1)));
   dirModYaz(kayit.kontrol); ses.sesGuncelle(); yerlesimUygula();
 }
 // ---------- Yerleşim (Tüm Tuşların Konum & Boyut Düzenleyicisi) ----------
