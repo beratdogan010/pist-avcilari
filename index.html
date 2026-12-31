@@ -418,9 +418,9 @@ function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 10139
 const kanvas = $('oyun');
 const renderer = new THREE.WebGLRenderer({ canvas: kanvas, antialias: true, powerPreference: 'high-performance' });
 const mobilCihaz = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobilCihaz ? 1.25 : 1.5));
+renderer.setPixelRatio(mobilCihaz ? 1.0 : Math.min(window.devicePixelRatio || 1, 1.5));
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = mobilCihaz ? THREE.BasicShadowMap : THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
@@ -3798,26 +3798,12 @@ function aynaKutu() {
 let son = performance.now(), birikim = 0, golgeKare = 0;
 const ADIM = 1 / 60, _drawSz = new THREE.Vector2();
 function ciz() {
-  const p = oyuncu();
   const ppx = renderer.getDrawingBufferSize(_drawSz).y / (2 * Math.tan(kamera.fov * Math.PI / 360));
   duman.mat.uniforms.uPx.value = ates.mat.uniforms.uPx.value = ppx;
-  if (++golgeKare % 3 === 0) renderer.shadowMap.needsUpdate = true;
+  if (++golgeKare % (mobilCihaz ? 8 : 3) === 0) renderer.shadowMap.needsUpdate = true;
   renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, innerHeight);
   renderer.render(scene, kamera);
-  const aynaGoster = G.durum !== 'giris' && G.mod !== 'hayatta' && G.mod !== 'deneme';
-  $('aynaCerceve').classList.toggle('gizli', !aynaGoster);
-  if (aynaGoster) {
-    const a = aynaKutu();
-    if (golgeKare % 3 === 0) {
-      const gv = p.m.g.visible, bv = p.m.barG.visible; p.m.g.visible = false; p.m.barG.visible = false;
-      duman.mat.uniforms.uPx.value = ates.mat.uniforms.uPx.value = 160 / (2 * Math.tan(aynaKam.fov * Math.PI / 360));
-      renderer.setRenderTarget(aynaRT); renderer.render(scene, aynaKam); renderer.setRenderTarget(null);
-      p.m.g.visible = gv; p.m.barG.visible = bv;
-    }
-    renderer.setScissorTest(true); renderer.setScissor(a.x, innerHeight - a.y - a.h, a.w, a.h); renderer.setViewport(a.x, innerHeight - a.y - a.h, a.w, a.h);
-    renderer.render(aynaSahne, aynaOrto); renderer.setScissorTest(false);
-    const f = $('aynaCerceve').style; f.left = (a.x - 5) + 'px'; f.top = (a.y - 5) + 'px'; f.width = (a.w + 10) + 'px'; f.height = (a.h + 10) + 'px';
-  }
+  $('aynaCerceve').classList.add('gizli');
 }
 function kare(now) {
   requestAnimationFrame(kare);
@@ -3846,7 +3832,7 @@ function kare(now) {
   ucanGuncelle(dt);
   ekranEfektGuncelle(dt);
   hizCizgi(dt, Math.abs(oyuncu().vf || 0), G.durum === 'yaris' && !oyuncu().elendi);
-  $('harita').classList.toggle('gizli', G.durum === 'giris'); if (G.durum !== 'giris') harita();
+  $('harita').classList.toggle('gizli', G.durum === 'giris'); if (G.durum !== 'giris' && (!mobilCihaz || golgeKare % 3 === 0)) harita();
   if (G.durum !== 'giris' && now - sonHud > 80) { sonHud = now; hudGuncelle(); }
   ses.guncelle(oyuncu(), oyuncu().gaz || 0);
 }
