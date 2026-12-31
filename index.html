@@ -88,10 +88,18 @@ body.okMod #okTuslar{display:flex}body.okMod #direksiyon{display:none}
 body.jiroMod #direksiyon,body.jiroMod #okTuslar{display:none}
 #kameraBtn{left:60px;top:112px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(8,12,22,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:0 12px;cursor:pointer}
 #harita{left:16px;bottom:180px;width:150px;height:150px;border-radius:14px;background:rgba(8,12,22,.5)}
-.pedal{position:fixed;touch-action:none;width:64px;border-radius:12px;border:2px solid rgba(255,255,255,.55);background:rgba(8,12,22,.55);color:#fff;font:inherit;font-weight:800;font-size:12px;cursor:pointer}
-.pedal.basili{background:rgba(255,210,63,.55)}
-#gaz{right:16px;bottom:16px;height:118px}
-#fren{right:90px;bottom:16px;height:82px}
+.pedal{position:fixed;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:0;border:0;background:none;color:#fff;font:inherit;cursor:pointer}
+.pedalYuz{width:100%;flex:1;box-sizing:border-box;border-radius:10px 10px 14px 14px;border:2px solid #cbd5e1;background:linear-gradient(180deg,#94a3b8 0%,#64748b 22%,#475569 78%,#334155 100%);box-shadow:inset 0 2px 4px rgba(255,255,255,.55),inset 0 -4px 8px rgba(0,0,0,.55),0 6px 14px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:8px 7px}
+.pedalYuz i{display:block;width:100%;height:7px;border-radius:4px;background:linear-gradient(180deg,#0f172a,#1e293b);box-shadow:inset 0 1px 2px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.28)}
+#fren .pedalYuz{border-radius:12px;border-color:#fca5a5;background:linear-gradient(180deg,#7f8ea3 0%,#475569 30%,#334155 85%,#1e293b 100%);padding:7px 8px}
+#fren .pedalYuz i{height:6px;background:linear-gradient(180deg,#111827,#1f2937)}
+#gaz .pedalYuz{border-radius:14px 14px 9px 9px;border-color:#d8e2ec}
+.pedalYazi{font-size:10px;font-weight:900;letter-spacing:.6px;text-shadow:0 2px 4px rgba(0,0,0,.95);background:rgba(8,12,22,.72);padding:2px 6px;border-radius:6px;white-space:nowrap}
+#fren .pedalYazi{color:#ffb4b4}
+#gaz .pedalYazi{color:#d8f8e0}
+.pedal.basili .pedalYuz{filter:brightness(1.16);box-shadow:inset 0 4px 12px rgba(0,0,0,.78),0 2px 4px rgba(0,0,0,.5);border-color:#ffd23f}
+#gaz{right:16px;bottom:16px;width:62px;height:132px}
+#fren{right:92px;bottom:16px;width:78px;height:92px}
 /* Yerleşim (HUD Düzenleyici) Modu */
 body.yerlesimMod .hud,body.yerlesimMod .kontrol{display:flex!important}
 body.yerlesimMod #harita,body.yerlesimMod #hizgost{display:block!important}
@@ -198,8 +206,8 @@ details.bilgi[open] summary{margin-bottom:8px}
   #okTuslar{left:var(--sl);bottom:var(--sb);gap:10px}
   #okTuslar button{width:80px;height:92px;font-size:34px;border-radius:16px}
   #harita{left:var(--sl);bottom:calc(var(--sb) + 124px);width:84px;height:84px;border-radius:11px}
-  .pedal{width:56px;font-size:11px;border-radius:11px}
-  #gaz{right:var(--sr);bottom:var(--sb);width:62px;height:94px}#fren{right:calc(var(--sr) + 70px);bottom:var(--sb);height:70px}
+  .pedalYuz{padding:6px 6px}.pedalYuz i{height:5px}.pedalYazi{font-size:9px;padding:1px 5px}
+  #gaz{right:var(--sr);bottom:var(--sb);width:58px;height:110px}#fren{right:calc(var(--sr) + 68px);bottom:var(--sb);width:72px;height:82px}
   #silahlar{left:50%;bottom:var(--sb);right:auto;top:auto;transform:translateX(-50%);flex-direction:row;align-items:center;gap:8px}
   #nitroBtn{width:58px;height:58px;border-radius:14px;font-size:10px}
   .silah{width:58px;height:58px;border-radius:14px;font-size:9px;gap:0}
@@ -301,8 +309,8 @@ details.bilgi[open] summary{margin-bottom:8px}
   <button class="silah" data-s="testere"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="#cfd6e0" stroke="#475569" stroke-width="2"/><path d="M20 3 L23 8 L28 5 L28 11 L35 11 L32 16 L37 20 L32 24 L35 29 L28 29 L28 35 L23 32 L20 37 L17 32 L12 35 L12 29 L5 29 L8 24 L3 20 L8 16 L5 11 L12 11 L12 5 L17 8 Z" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/><circle cx="20" cy="20" r="5" fill="#ef4444"/><circle cx="20" cy="20" r="2" fill="#1e293b"/></svg>Testere<span class="tus">R</span><span class="adet">0</span></button>
   <button class="silah" data-s="tokmak"><svg viewBox="0 0 40 40"><g transform="rotate(-35 20 20)"><rect x="17" y="14" width="6" height="22" rx="2" fill="#c28547" stroke="#6b3e1b" stroke-width="1.5"/><rect x="8" y="5" width="24" height="12" rx="3" fill="#9c5c27" stroke="#542e12" stroke-width="1.8"/><rect x="10" y="5" width="3" height="12" fill="#64748b"/><rect x="27" y="5" width="3" height="12" fill="#64748b"/></g></svg>Tokmak<span class="tus">Y</span><span class="adet">0</span></button>
 </div>
-<button class="kontrol pedal" id="fren">FREN<br>↓</button>
-<button class="kontrol pedal" id="gaz">GAZ<br>↑</button>
+<button class="kontrol pedal" id="fren" aria-label="Fren ve Geri"><span class="pedalYuz"><i></i><i></i><i></i><i></i></span><span class="pedalYazi">FREN / GERİ</span></button>
+<button class="kontrol pedal" id="gaz" aria-label="Gaz"><span class="pedalYuz"><i></i><i></i><i></i><i></i><i></i></span><span class="pedalYazi">GAZ</span></button>
 <div id="yerlesimBar">
   <span id="yerlesimAd">Tuşa dokun</span>
   <input type="range" id="yerBoyut" min="60" max="160" value="100">
@@ -353,11 +361,12 @@ details.bilgi[open] summary{margin-bottom:8px}
 
 <div class="ekran" id="duraklat">
   <h2>Duraklatıldı</h2>
-  <div class="sesSatir"><span>📐 Tuş yerleşimi</span><button class="b" id="yerlesimBtn2" style="margin:0;padding:6px 12px;font-size:12px">Düzenle</button></div>
-  <div class="sesSatir"><span>🎯 Direksiyon hass.</span><div class="sesSlider"><input type="range" min="50" max="150" value="100" data-ayar-slider="hassasiyet"><b>100%</b></div></div>
-  <div class="sesSatir"><span>⚡ Gaz hassasiyeti</span><div class="sesSlider"><input type="range" min="50" max="150" value="100" data-ayar-slider="gazHassasiyet"><b>100%</b></div></div>
   <div class="sesSatir"><span>🔊 Oyun sesi</span><div class="sesSlider"><input type="range" min="0" max="100" value="75" data-vol="sfx"><b>75%</b></div></div>
   <div class="sesSatir"><span>🎵 Müzik sesi</span><div class="sesSlider"><input type="range" min="0" max="100" value="45" data-vol="muzik"><b>45%</b></div></div>
+  <div>
+    <button class="b gri" id="yerlesimBtn2">📐 Yerleşim</button>
+    <button class="b gri" id="hassasiyetBtn">🎯 Hassasiyet</button>
+  </div>
   <div>
     <button class="b" id="devamBtn">Devam</button>
     <button class="b gri" id="yenidenBtn">Yeniden başla</button>
@@ -366,6 +375,13 @@ details.bilgi[open] summary{margin-bottom:8px}
     <button class="b gri" id="anaBtn1">Ana ekran</button>
     <button class="b gri" id="cikisBtn2" style="background:#5c2024;color:#ffd4d4">Oyundan çık</button>
   </div>
+</div>
+
+<div class="ekran" id="hassasiyetEkran">
+  <h2>Hassasiyet Ayarları</h2>
+  <div class="sesSatir"><span>🎯 Direksiyon hassasiyeti</span><div class="sesSlider"><input type="range" min="50" max="150" value="100" data-ayar-slider="hassasiyet"><b>100%</b></div></div>
+  <div class="sesSatir"><span>⚡ Gaz hassasiyeti</span><div class="sesSlider"><input type="range" min="50" max="150" value="100" data-ayar-slider="gazHassasiyet"><b>100%</b></div></div>
+  <button class="b" id="hassasiyetKapat">Tamam</button>
 </div>
 
 <div class="ekran" id="cikisEkran">
@@ -2044,50 +2060,45 @@ const duvarT = doku(tuval(64, 128, (g, w, h) => {
 duvarT.wrapS = duvarT.wrapT = THREE.ClampToEdgeWrapping;
 const duvarGeo = new THREE.BoxGeometry(1, 1.75, 0.38);
 const duvarMatSablon = new THREE.MeshBasicMaterial({ map: duvarT, transparent: true, opacity: 0.94, blending: THREE.AdditiveBlending, depthWrite: false });
-// Zemini buz yapan parlak çatlaklı buz tabakası dokusu ve geometrisi
-const buzT = doku(tuval(256, 256, (g, w, h) => {
+// Zemini şerit halinde buz yapan kesintisiz parlak buz şeridi dokusu ve geometrisi
+const buzT = doku(tuval(256, 128, (g, w, h) => {
   g.clearRect(0, 0, w, h);
-  const sekil = () => {
-    g.beginPath();
-    g.moveTo(54, 72);
-    g.bezierCurveTo(92, 26, 178, 28, 206, 76);
-    g.bezierCurveTo(234, 118, 224, 186, 182, 212);
-    g.bezierCurveTo(136, 236, 68, 224, 42, 178);
-    g.bezierCurveTo(18, 138, 26, 98, 54, 72);
-    g.closePath();
-  };
-  g.save(); sekil();
-  const gr = g.createRadialGradient(122, 118, 16, 128, 128, 110);
-  gr.addColorStop(0, 'rgba(220,248,255,0.90)');
-  gr.addColorStop(0.55, 'rgba(135,218,250,0.82)');
-  gr.addColorStop(0.88, 'rgba(92,190,242,0.68)');
-  gr.addColorStop(1, 'rgba(180,235,255,0.28)');
-  g.fillStyle = gr; g.fill();
-  g.lineWidth = 4; g.strokeStyle = 'rgba(235,252,255,0.75)'; g.stroke();
-  g.clip();
-  // Buz içi kristal çatlak çizgileri ve parlama
-  g.strokeStyle = 'rgba(255,255,255,0.62)'; g.lineWidth = 2;
+  // Kenarları buzlu, ortası kesintisiz şerit şeklinde parlak buz tabakası
+  const gr = g.createLinearGradient(0, 0, 0, h);
+  gr.addColorStop(0, 'rgba(215,246,255,0)');
+  gr.addColorStop(0.08, 'rgba(230,250,255,0.82)');
+  gr.addColorStop(0.18, 'rgba(148,224,252,0.86)');
+  gr.addColorStop(0.5, 'rgba(178,236,255,0.90)');
+  gr.addColorStop(0.82, 'rgba(148,224,252,0.86)');
+  gr.addColorStop(0.92, 'rgba(230,250,255,0.82)');
+  gr.addColorStop(1, 'rgba(215,246,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  // Uzunlamasına parlak buz şerit yansımaları
+  g.fillStyle = 'rgba(255,255,255,0.34)';
+  g.fillRect(0, 26, w, 12);
+  g.fillStyle = 'rgba(255,255,255,0.22)';
+  g.fillRect(0, 84, w, 8);
+  // Kristal buz çatlakları
+  g.strokeStyle = 'rgba(255,255,255,0.58)'; g.lineWidth = 1.6;
   for (const [x1, y1, x2, y2, x3, y3] of [
-    [60, 88, 124, 116, 194, 82], [124, 116, 146, 178, 186, 198],
-    [88, 186, 124, 116, 108, 56], [56, 148, 112, 146, 168, 134]
+    [16, 30, 74, 58, 128, 36], [110, 88, 168, 52, 224, 92],
+    [44, 96, 96, 68, 152, 98], [176, 28, 212, 62, 248, 42]
   ]) {
     g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineTo(x3, y3); g.stroke();
   }
-  g.fillStyle = 'rgba(255,255,255,0.42)';
-  g.beginPath(); g.ellipse(98, 86, 38, 14, -0.45, 0, TAU); g.fill();
-  g.fillStyle = 'rgba(220,248,255,0.26)';
-  g.beginPath(); g.ellipse(166, 152, 28, 12, 0.35, 0, TAU); g.fill();
-  g.restore();
 }), 1, 1);
-buzT.wrapS = buzT.wrapT = THREE.ClampToEdgeWrapping;
-const buzGeo = new THREE.PlaneGeometry(5.6, 5.6).rotateX(-Math.PI / 2);
-const buzMat = new THREE.MeshPhysicalMaterial({ map: buzT, transparent: true, opacity: 0.92, roughness: 0.05, metalness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
-function buzBirak(c, tx, tz) {
+buzT.wrapS = THREE.RepeatWrapping; buzT.wrapT = THREE.ClampToEdgeWrapping;
+const buzGeo = new THREE.PlaneGeometry(1, 3.8).rotateX(-Math.PI / 2);
+const buzMat = new THREE.MeshPhysicalMaterial({ map: buzT, transparent: true, opacity: 0.90, roughness: 0.04, metalness: 0.14, clearcoat: 1, clearcoatRoughness: 0.04, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+function buzSeritEkle(c, ax, az, bx, bz) {
+  const dx = bx - ax, dz = bz - az, mes = Math.hypot(dx, dz);
+  if (mes < 0.2) return;
+  const mx = (ax + bx) * 0.5, mz = (az + bz) * 0.5, aci = Math.atan2(dz, dx);
   const matB = buzMat.clone();
   const bm = new THREE.Mesh(buzGeo, matB);
-  bm.position.set(tx, 0.06, tz); bm.rotation.y = -c.ang + (Math.random() - 0.5) * 0.5;
+  bm.position.set(mx, 0.058, mz); bm.rotation.y = -aci; bm.scale.set(mes + 0.55, 1, 1);
   scene.add(bm);
-  G.tuzaklar.push({ tur: 'buz', x: tx, z: tz, r: 3.1, kur: 0.35, t: 0, omur: 5.0, sahip: c, m: bm, mat: matB });
+  G.tuzaklar.push({ tur: 'buz', ax, az, bx, bz, x: mx, z: mz, r: 2.2, kur: 0.3, t: 0, omur: 5.0, sahip: c, m: bm, mat: matB });
 }
 const varMi = (c, e) => c.envanter.includes(e);
 
@@ -2140,12 +2151,13 @@ function silahAt(c, tur) {
     bildir(c, 'Alev silahı açık!', '#ff9b3a');
     if (sesli) ses.gurultu(0.6, 0.2, 900, 300);
   } else if (tur === 'buz') {
-    c.buzYolT = 2.2;
-    const tx = c.x - fx * 3.6, tz = c.z - fz * 3.6;
+    c.buzYolT = 2.6;
+    const L = c.m.T.L / 2 + 0.5, tx = c.x - fx * L, tz = c.z - fz * L;
+    const tx0 = tx - fx * 3.6, tz0 = tz - fz * 3.6;
+    buzSeritEkle(c, tx0, tz0, tx, tz);
     c.buzSonX = tx; c.buzSonZ = tz;
-    buzBirak(c, tx, tz);
     for (let i = 0; i < 16; i++) ates.ekle(tx + (Math.random() - 0.5) * 2.5, 0.25, tz + (Math.random() - 0.5) * 2.5, (Math.random() - 0.5) * 5, 1.2 + Math.random() * 2, (Math.random() - 0.5) * 5, 0.45, 0.4, 0.1, 0.72, 0.94, 1);
-    bildir(c, 'Arka zemin buzlandı! (5 sn)', '#9fe4ff');
+    bildir(c, 'Arka zemin buz şeridi oldu! (5 sn)', '#9fe4ff');
     if (sesli) ses.gurultu(0.45, 0.16, 5800, 2200, 'highpass');
   } else if (tur === 'tavuk') {
     const m = new THREE.Mesh(yumurtaGeo, yumurtaMat); m.castShadow = true;
@@ -2961,14 +2973,15 @@ function adim(dt) {
       }
     }
   }
-  // Buz itemi: araç hareket ederken arkasındaki zemini buz tabakasıyla kaplar (her parça 5 sn kalır)
+  // Buz itemi: araç hareket ederken arkasına kesintisiz buz şeridi çizer (her parça 5 sn kalır)
   for (const c of G.araclar) {
     if (c.buzYolT <= 0) continue;
     if (c.elendi || G.durum !== 'yaris') { c.buzYolT = 0; continue; }
     c.buzYolT -= dt;
-    const fx = Math.cos(c.ang), fz = Math.sin(c.ang), tx = c.x - fx * 3.6, tz = c.z - fz * 3.6;
-    if (c.buzSonX === null || Math.hypot(tx - c.buzSonX, tz - c.buzSonZ) >= 3.0) {
-      buzBirak(c, tx, tz);
+    const fx = Math.cos(c.ang), fz = Math.sin(c.ang), L = c.m.T.L / 2 + 0.5, tx = c.x - fx * L, tz = c.z - fz * L;
+    if (c.buzSonX === null) { c.buzSonX = tx; c.buzSonZ = tz; continue; }
+    if (Math.hypot(tx - c.buzSonX, tz - c.buzSonZ) >= 1.1) {
+      buzSeritEkle(c, c.buzSonX, c.buzSonZ, tx, tz);
       c.buzSonX = tx; c.buzSonZ = tz;
     }
   }
@@ -2992,9 +3005,13 @@ function adim(dt) {
     }
     if (tz.kur <= 0) {
       for (const c of G.araclar) {
-        if (sil || c.elendi || (c.x - tz.x) ** 2 + (c.z - tz.z) ** 2 > tz.r * tz.r) continue;
+        if (sil || c.elendi) continue;
         if (tz.tur === 'buz') {
           if (c === tz.sahip && tz.t < 0.7) continue;
+          const sx = tz.bx - tz.ax, sz = tz.bz - tz.az, l2 = sx * sx + sz * sz || 1;
+          const u = clamp(((c.x - tz.ax) * sx + (c.z - tz.az) * sz) / l2, 0, 1);
+          const px = tz.ax + sx * u, pz = tz.az + sz * u;
+          if ((c.x - px) ** 2 + (c.z - pz) ** 2 > tz.r * tz.r) continue;
           if (c.kalkan > 0) { kalkanEngelle(c, tz.sahip === c ? null : tz.sahip, false); continue; }
           const yeniBuz = c.buzKayT <= 0.15;
           c.buzKayT = 1.4; c.buzT = Math.max(c.buzT, 0.5);
@@ -3003,8 +3020,9 @@ function adim(dt) {
             if (tz.sahip && tz.sahip !== c) bildir(tz.sahip, c.ad + ' buzda kaydı!', '#7dff9a');
             if (sesMesafe(c.x, c.z) < 70) ses.gurultu(0.22, 0.12, 5200, 1800, 'highpass');
           }
-          continue; // Buz tabakası 5 saniye boyunca zeminde kalır, tek araçla silinmez
+          continue; // Buz şeridi 5 saniye boyunca zeminde kalır, tek araçla silinmez
         }
+        if ((c.x - tz.x) ** 2 + (c.z - tz.z) ** 2 > tz.r * tz.r) continue;
         sil = true;
         if (c.kalkan > 0) { kalkanEngelle(c, tz.sahip === c ? null : tz.sahip, false); continue; }
         if (tz.tur === 'civi') {
@@ -3420,7 +3438,7 @@ function sonucGoster() {
   G.durum = 'bitti'; ekran('bitis');
 }
 function ekran(ad) {
-  for (const e of ['giris', 'duraklat', 'bitis', 'ayarlar', 'garaj', 'cikisEkran']) $(e).classList.toggle('acik', e === ad);
+  for (const e of ['giris', 'duraklat', 'bitis', 'ayarlar', 'garaj', 'cikisEkran', 'hassasiyetEkran']) $(e).classList.toggle('acik', e === ad);
   document.body.classList.toggle('menude', ['giris', 'ayarlar', 'garaj', 'cikisEkran'].includes(ad));
   if (ad === 'giris') $('puanAna').textContent = '★ ' + kayit.puan + ' puan';
 }
@@ -3490,6 +3508,8 @@ function yerlesimKapat() {
 }
 $('yerlesimBtn').addEventListener('click', () => yerlesimAc('ayarlar'));
 $('yerlesimBtn2').addEventListener('click', () => yerlesimAc('duraklat'));
+$('hassasiyetBtn').addEventListener('click', () => ekran('hassasiyetEkran'));
+$('hassasiyetKapat').addEventListener('click', () => ekran('duraklat'));
 $('yerKaydet').addEventListener('click', yerlesimKapat);
 $('yerSifirla').addEventListener('click', () => { kayit.yerlesim = {}; kaydet(); yerlesimUygula(); if (yerSeciliId) yerSec(yerSeciliId); });
 $('yerBoyut').addEventListener('input', () => {
